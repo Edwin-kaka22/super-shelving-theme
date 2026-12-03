@@ -275,7 +275,8 @@
       "gear": "Gear",
       "truck": "Delivery truck",
       "arm": "Flexed arm",
-      "tools": "Crossed tools"
+      "tools": "Crossed tools",
+      "shield": "Warranty shield"
     },
     "policy_source": {
       "custom": "The text box below",

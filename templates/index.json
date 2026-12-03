@@ -38,8 +38,8 @@
         "in-stock": {
           "type": "hero-feature",
           "settings": {
-            "icon": "package",
-            "text": "In Stock\n& Ready to Ship"
+            "icon": "shield",
+            "text": "2 Year\nWarranty"
           }
         },
         "vic-delivery": {
