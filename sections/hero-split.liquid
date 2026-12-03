@@ -1,13 +1,9 @@
 {% doc %}
-  Renders a dark full-width hero: a background photo (dark on the left, the
-  product on the right) with text over the left side (eyebrow, large heading
-  with an optional yellow brush underline on one word, subheading, a row of
-  icon features, and two buttons).
-
-  On desktop the site header floats over the top of this hero with a
-  transparent background, and the announcement bar (if present) sits above
-  the header. That is done with `body:has(.hero-split)` rules below, so it
-  only happens on pages using this section.
+  Renders a dark full-width hero: a photo anchored to the right at full
+  height (fading into the dark background on its left edge) with text over
+  the left side (eyebrow, large heading with an optional yellow brush
+  underline on one word, subheading, a row of icon features, and two
+  buttons). Its height matches the original homepage hero.
 
   The word(s) in `heading_highlight` are found in the heading (last match,
   exact case) and get the yellow underline. Until a merchant picks an image,
@@ -110,22 +106,32 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: #1c1d1c;
+    /* Matches the dark left edge of the default image, so the photo can sit
+       on the right at full height and blend into the background. */
+    background-color: #474545;
     color: #ffffff;
   }
 
   .hero-split__media {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
     z-index: 0;
+    aspect-ratio: 1672 / 941;
+    max-width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 12%);
   }
 
   /* Keeps the text readable whatever image is chosen. */
-  .hero-split__media::after {
+  .hero-split::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(20, 21, 20, 0.55) 0%, rgba(20, 21, 20, 0.25) 35%, rgba(20, 21, 20, 0) 55%);
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(20, 21, 20, 0.6) 0%, rgba(20, 21, 20, 0.3) 35%, rgba(20, 21, 20, 0) 55%);
   }
 
   .hero-split__media img {
@@ -141,30 +147,11 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    min-height: clamp(36rem, 56.25vw, 62rem);
+    /* Same height as the original homepage hero (1899 x 808 image). */
+    min-height: 42.55vw;
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: 3.5rem var(--page-margin);
-  }
-
-  /* Desktop: float the header over the hero, with the announcement bar above it. */
-  @media (min-width: 750px) {
-    body:has(.hero-split) .header {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 20;
-      background-color: transparent;
-    }
-
-    body:has(.announcement-bar):has(.hero-split) .header {
-      top: 2.4rem;
-    }
-
-    .hero-split__inner {
-      padding-top: calc(5rem + 3rem);
-    }
+    padding: 2.5rem var(--page-margin);
   }
 
   .hero-split__content {
@@ -307,6 +294,7 @@
     .hero-split {
       display: flex;
       flex-direction: column;
+      background-color: #1c1d1c;
     }
 
     .hero-split__media {
@@ -320,7 +308,7 @@
       mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
     }
 
-    .hero-split__media::after {
+    .hero-split::after {
       display: none;
     }
 
