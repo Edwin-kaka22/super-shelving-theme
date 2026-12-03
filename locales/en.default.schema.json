@@ -229,7 +229,8 @@
     "heading_highlight_info": "Must match part of the heading exactly (same capitals). Leave blank for no underline.",
     "secondary_button_label": "Second button label",
     "secondary_button_link": "Second button link",
-    "hero_feature_text_info": "Press Enter to start a new line."
+    "hero_feature_text_info": "Press Enter to start a new line.",
+    "hero_font": "Font"
   },
   "options": {
     "assembly_image": {
