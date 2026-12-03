@@ -1,8 +1,8 @@
 {
   "general": {
+    "404": "Not found",
     "product_recommendations": "Product recommendations",
     "accordion": "Dropdown section",
-    "404": "Not found",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -76,7 +76,9 @@
     "pickup_guide_item": "Pickup guide item",
     "pickup_guide_dimensions": "Boxed dimensions table",
     "pickup_guide_dimension_row": "Boxed dimensions row",
-    "typography": "Typography"
+    "typography": "Typography",
+    "hero_split": "Hero (split)",
+    "hero_feature": "Hero feature"
   },
   "labels": {
     "products_shown": "Products to show",
@@ -202,9 +204,9 @@
     "assembly_video_poster_info": "Optional. The picture shown before the video is played. Leave empty to use the video's first frame. Overrides the cover second below.",
     "assembly_logo_badge": "Show logo on video cover",
     "assembly_logo_badge_info": "Adds the Super Shelving logo to the top corner before the video is played. Use it for videos that don't have the logo built in.",
-    "assembly_video_cover_second":"Video cover frame (seconds)",
+    "assembly_video_cover_second": "Video cover frame (seconds)",
     "assembly_video_cover_second_info": "Optional. Type the second of the video to show before it is played, for example 25. Leave empty to use the first frame.",
-    "assembly_video_file":"Assembly video (uploaded file)",
+    "assembly_video_file": "Assembly video (uploaded file)",
     "assembly_video_file_info": "Plays directly on your site with no YouTube branding. When set, it is used instead of the YouTube link.",
     "assembly_steps": "Assembly steps",
     "assembly_steps_info": "One step per line. Numbers are added automatically.",
@@ -222,7 +224,12 @@
     "video_info": "Optional. When set, the video replaces the background image and loops automatically.",
     "body": "Body text",
     "dimensions": "Boxed dimensions",
-    "weight": "Weight"
+    "weight": "Weight",
+    "heading_highlight": "Underlined word(s)",
+    "heading_highlight_info": "Must match part of the heading exactly (same capitals). Leave blank for no underline.",
+    "secondary_button_label": "Second button label",
+    "secondary_button_link": "Second button link",
+    "hero_feature_text_info": "Press Enter to start a new line."
   },
   "options": {
     "assembly_image": {
@@ -263,7 +270,9 @@
       "adjust": "Adjust",
       "box": "Box",
       "layers": "Layers",
-      "search": "Search"
+      "search": "Search",
+      "gear": "Gear",
+      "truck": "Delivery truck"
     },
     "policy_source": {
       "custom": "The text box below",

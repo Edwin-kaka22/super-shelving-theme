@@ -15,7 +15,57 @@
     },
     "hero": {
       "type": "hero",
-      "settings": {}
+      "settings": {},
+      "disabled": true
+    },
+    "hero-split": {
+      "type": "hero-split",
+      "blocks": {
+        "heavy-duty": {
+          "type": "hero-feature",
+          "settings": {
+            "icon": "layers",
+            "text": "Heavy-Duty\n& Durable"
+          }
+        },
+        "easy-assembly": {
+          "type": "hero-feature",
+          "settings": {
+            "icon": "gear",
+            "text": "Easy\nAssembly"
+          }
+        },
+        "in-stock": {
+          "type": "hero-feature",
+          "settings": {
+            "icon": "package",
+            "text": "In Stock\n& Ready to Ship"
+          }
+        },
+        "vic-delivery": {
+          "type": "hero-feature",
+          "settings": {
+            "icon": "truck",
+            "text": "VIC\nDelivery"
+          }
+        }
+      },
+      "block_order": [
+        "heavy-duty",
+        "easy-assembly",
+        "in-stock",
+        "vic-delivery"
+      ],
+      "settings": {
+        "eyebrow": "Heavy-duty storage solutions",
+        "heading": "Shelving & racking built to last",
+        "heading_highlight": "last",
+        "subheading": "Strong, versatile and practical storage for homes, businesses and warehouses.",
+        "button_label": "Shop Shelving & Racking",
+        "button_link": "/collections/all",
+        "secondary_button_label": "Shop Workbenches",
+        "secondary_button_link": "/collections/steel-workbenches"
+      }
     },
     "trust-badges": {
       "type": "trust-badges",
@@ -53,7 +103,12 @@
           }
         }
       },
-      "block_order": ["warehouse", "delivery", "pricing", "warranty"],
+      "block_order": [
+        "warehouse",
+        "delivery",
+        "pricing",
+        "warranty"
+      ],
       "settings": {}
     },
     "category-grid": {
@@ -102,7 +157,13 @@
           }
         }
       },
-      "block_order": ["steel-shelving", "steel-workbenches", "mdf-shelving", "storage-cabinets", "accessories"],
+      "block_order": [
+        "steel-shelving",
+        "steel-workbenches",
+        "mdf-shelving",
+        "storage-cabinets",
+        "accessories"
+      ],
       "settings": {
         "eyebrow": "Shop by category",
         "heading": "Find the right storage solution",
@@ -157,7 +218,12 @@
           }
         }
       },
-      "block_order": ["junction", "diagonal-brace", "beam", "adjustable-feet"],
+      "block_order": [
+        "junction",
+        "diagonal-brace",
+        "beam",
+        "adjustable-feet"
+      ],
       "settings": {
         "eyebrow": "Popular for a reason",
         "heading": "Premium Quality, built to last.",
@@ -193,7 +259,11 @@
           }
         }
       },
-      "block_order": ["budget-friendly", "multiple-sizes", "adjustable-shelves"],
+      "block_order": [
+        "budget-friendly",
+        "multiple-sizes",
+        "adjustable-shelves"
+      ],
       "settings": {
         "eyebrow": "MDF Shelving",
         "heading": "Affordable storage that fits any space",
@@ -281,7 +351,15 @@
           }
         }
       },
-      "block_order": ["review-1", "review-2", "review-3", "review-4", "review-5", "review-6", "review-7"],
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3",
+        "review-4",
+        "review-5",
+        "review-6",
+        "review-7"
+      ],
       "settings": {
         "heading": "What our customers say",
         "average_rating": "4.9",
@@ -318,7 +396,11 @@
           }
         }
       },
-      "block_order": ["reclaim-floor", "fit-more", "find-fast"],
+      "block_order": [
+        "reclaim-floor",
+        "fit-more",
+        "find-fast"
+      ],
       "settings": {
         "eyebrow": "Before & After",
         "heading": "Turn clutter into clear space",
@@ -366,7 +448,13 @@
           }
         }
       },
-      "block_order": ["delivery", "pickup", "assembly", "warranty", "load-capacity"],
+      "block_order": [
+        "delivery",
+        "pickup",
+        "assembly",
+        "warranty",
+        "load-capacity"
+      ],
       "settings": {
         "eyebrow": "FAQ",
         "heading": "Got questions?",
@@ -377,6 +465,7 @@
   "order": [
     "announcement-bar",
     "hero",
+    "hero-split",
     "trust-badges",
     "category-grid",
     "google-reviews",

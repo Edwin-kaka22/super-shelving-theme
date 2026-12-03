@@ -1,0 +1,125 @@
+{% doc %}
+  Renders one icon + short label in the feature row of the `hero-split`
+  section (e.g. "Heavy-Duty & Durable"). Each new line in the text setting
+  becomes a line break.
+
+  @example
+  {% content_for 'block', type: 'hero-feature', id: 'hero-feature-1' %}
+{% enddoc %}
+
+<div class="hero-feature" {{ block.shopify_attributes }}>
+  <span class="hero-feature__icon">
+    {% case block.settings.icon %}
+      {% when 'layers' %}
+        {{ 'icon-layers.svg' | inline_asset_content }}
+      {% when 'gear' %}
+        {{ 'icon-gear.svg' | inline_asset_content }}
+      {% when 'package' %}
+        {{ 'icon-package.svg' | inline_asset_content }}
+      {% when 'truck' %}
+        {{ 'icon-truck.svg' | inline_asset_content }}
+      {% when 'pin' %}
+        {{ 'icon-pin.svg' | inline_asset_content }}
+      {% when 'tag' %}
+        {{ 'icon-tag.svg' | inline_asset_content }}
+      {% when 'medal' %}
+        {{ 'icon-medal.svg' | inline_asset_content }}
+    {% endcase %}
+  </span>
+
+  {% if block.settings.text != blank %}
+    <span class="hero-feature__text">{{ block.settings.text | escape | newline_to_br }}</span>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .hero-feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0 1.9rem;
+    text-align: center;
+    --icon-stroke-width: 1.4;
+  }
+
+  .hero-feature + .hero-feature {
+    border-left: 1px solid rgba(255, 255, 255, 0.28);
+  }
+
+  .hero-feature:first-child {
+    padding-left: 0;
+  }
+
+  .hero-feature__icon {
+    display: flex;
+    color: #f8ba26;
+  }
+
+  .hero-feature__icon svg {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .hero-feature__text {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #ffffff;
+  }
+
+  @media (max-width: 749px) {
+    .hero-feature,
+    .hero-feature:first-child {
+      padding: 0 0.5rem;
+    }
+
+    .hero-feature + .hero-feature {
+      border-left: 0;
+    }
+
+    .hero-feature__icon svg {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .hero-feature__text {
+      font-size: 0.8rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.hero_feature",
+  "settings": [
+    {
+      "type": "select",
+      "id": "icon",
+      "label": "t:labels.icon",
+      "options": [
+        { "value": "layers", "label": "t:options.icon.layers" },
+        { "value": "gear", "label": "t:options.icon.gear" },
+        { "value": "package", "label": "t:options.icon.package" },
+        { "value": "truck", "label": "t:options.icon.truck" },
+        { "value": "pin", "label": "t:options.icon.pin" },
+        { "value": "tag", "label": "t:options.icon.tag" },
+        { "value": "medal", "label": "t:options.icon.medal" }
+      ],
+      "default": "layers"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:labels.text",
+      "info": "t:labels.hero_feature_text_info",
+      "default": "Feature"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.hero_feature"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,382 @@
+{% doc %}
+  Renders a dark split hero: text on the left (eyebrow, large heading with an
+  optional yellow brush underline on one word, subheading, a row of icon
+  features, and two buttons) and a product photo on the right that fades into
+  the dark background.
+
+  The word(s) in `heading_highlight` are found in the heading (last match,
+  exact case) and get the yellow underline. Until a merchant picks an image,
+  `hero-rack-dark.webp` is shown.
+
+  The original `hero` section is left untouched, so either can be used on the
+  homepage.
+
+  @example
+  {% section 'hero-split' %}
+{% enddoc %}
+
+{% liquid
+  assign heading = section.settings.heading
+  assign highlight = section.settings.heading_highlight
+  assign has_highlight = false
+  if highlight != blank and heading contains highlight
+    assign has_highlight = true
+    assign heading_parts = heading | replace_last: highlight, '[[hero-highlight]]' | split: '[[hero-highlight]]'
+  endif
+%}
+
+<div class="hero-split full-width">
+  <div class="hero-split__media">
+    {% if section.settings.image %}
+      {{
+        section.settings.image
+        | image_url: width: 1600
+        | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt
+      }}
+    {% else %}
+      <img
+        src="{{ 'hero-rack-dark.webp' | asset_url }}"
+        alt="{{ section.settings.heading | escape }}"
+        width="1254"
+        height="1254"
+        loading="eager"
+        fetchpriority="high"
+      >
+    {% endif %}
+  </div>
+
+  <div class="hero-split__inner">
+    <div class="hero-split__content">
+      {% if section.settings.eyebrow != blank %}
+        <p class="hero-split__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="hero-split__heading">
+          {%- if has_highlight -%}
+            {{- heading_parts[0] | escape -}}
+            <span class="hero-split__highlight">
+              {{- highlight | escape -}}
+              <svg class="hero-split__underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 15C55 7 135 4 196 8" />
+              </svg>
+            </span>
+            {{- heading_parts[1] | escape -}}
+          {%- else -%}
+            {{- heading | escape -}}
+          {%- endif -%}
+        </h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="hero-split__subheading">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      {% if section.blocks.size > 0 %}
+        <div class="hero-split__features">
+          {% content_for 'blocks' %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank or section.settings.secondary_button_label != blank %}
+        <div class="hero-split__buttons">
+          {% if section.settings.button_label != blank %}
+            <a href="{{ section.settings.button_link | default: '#' }}" class="hero-split__button hero-split__button--primary">
+              {{ section.settings.button_label }}
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3.5 10h12m-4.5-4.5L15.5 10 11 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if section.settings.secondary_button_label != blank %}
+            <a href="{{ section.settings.secondary_button_link | default: '#' }}" class="hero-split__button hero-split__button--secondary">
+              {{ section.settings.secondary_button_label }}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .hero-split {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1f2120 0%, #2a2b2a 45%, #3d3d3d 100%);
+    color: #ffffff;
+  }
+
+  .hero-split__media {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    aspect-ratio: 1 / 1;
+    max-width: 60%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+  }
+
+  .hero-split__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-split__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    min-height: clamp(34rem, 50vw, 50rem);
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 3.5rem var(--page-margin);
+  }
+
+  .hero-split__content {
+    max-width: 38rem;
+  }
+
+  .hero-split__eyebrow {
+    margin: 0;
+    font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: #f8ba26;
+  }
+
+  .hero-split__heading {
+    margin: 0.85rem 0 0;
+    font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .hero-split__highlight {
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-split__underline {
+    position: absolute;
+    left: -2%;
+    bottom: -0.2em;
+    width: 104%;
+    height: 0.22em;
+    overflow: visible;
+  }
+
+  .hero-split__underline path {
+    fill: none;
+    stroke: #f8ba26;
+    stroke-width: 7;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .hero-split__subheading {
+    max-width: 32rem;
+    margin: 1.6rem 0 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .hero-split__features {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 2.25rem;
+  }
+
+  .hero-split__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .hero-split__button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    overflow: hidden;
+    padding: 1.05rem 1.9rem;
+    border: 1.5px solid transparent;
+    border-radius: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+  }
+
+  .hero-split__button:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero-split__button svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .hero-split__button--primary {
+    background-color: #f8ba26;
+    color: #1a1a1a;
+  }
+
+  .hero-split__button--primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.7) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-20deg);
+  }
+
+  .hero-split__button--primary:hover::before {
+    animation: hero-split-button-shine 0.9s ease forwards;
+  }
+
+  @keyframes hero-split-button-shine {
+    from {
+      left: -75%;
+    }
+    to {
+      left: 125%;
+    }
+  }
+
+  .hero-split__button--secondary {
+    border-color: rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+  }
+
+  .hero-split__button--secondary:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+
+  @media (max-width: 749px) {
+    .hero-split {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-split__media {
+      position: relative;
+      order: 2;
+      width: 100%;
+      max-width: none;
+      margin-top: 0.5rem;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    }
+
+    .hero-split__inner {
+      order: 1;
+      min-height: 0;
+      padding-top: 2.5rem;
+      padding-bottom: 0;
+    }
+
+    .hero-split__features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem 0.5rem;
+    }
+
+    .hero-split__buttons {
+      flex-direction: column;
+    }
+
+    .hero-split__button {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.hero_split",
+  "blocks": [{ "type": "hero-feature" }],
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "Heavy-duty storage solutions"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Shelving & racking built to last"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "t:labels.heading_highlight",
+      "info": "t:labels.heading_highlight_info",
+      "default": "last"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "default": "Strong, versatile and practical storage for homes, businesses and warehouses."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Shop Shelving & Racking"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_button_label",
+      "label": "t:labels.secondary_button_label",
+      "default": "Shop Workbenches"
+    },
+    {
+      "type": "url",
+      "id": "secondary_button_link",
+      "label": "t:labels.secondary_button_link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.hero_split",
+      "blocks": [
+        { "type": "hero-feature", "settings": { "icon": "layers", "text": "Heavy-Duty\n& Durable" } },
+        { "type": "hero-feature", "settings": { "icon": "gear", "text": "Easy\nAssembly" } },
+        { "type": "hero-feature", "settings": { "icon": "package", "text": "In Stock\n& Ready to Ship" } },
+        { "type": "hero-feature", "settings": { "icon": "truck", "text": "VIC\nDelivery" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
