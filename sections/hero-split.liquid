@@ -1,12 +1,17 @@
 {% doc %}
-  Renders a dark split hero: text on the left (eyebrow, large heading with an
-  optional yellow brush underline on one word, subheading, a row of icon
-  features, and two buttons) and a product photo on the right that fades into
-  the dark background.
+  Renders a dark full-width hero: a background photo (dark on the left, the
+  product on the right) with text over the left side (eyebrow, large heading
+  with an optional yellow brush underline on one word, subheading, a row of
+  icon features, and two buttons).
+
+  On desktop the site header floats over the top of this hero with a
+  transparent background, and the announcement bar (if present) sits above
+  the header. That is done with `body:has(.hero-split)` rules below, so it
+  only happens on pages using this section.
 
   The word(s) in `heading_highlight` are found in the heading (last match,
   exact case) and get the yellow underline. Until a merchant picks an image,
-  `hero-rack-dark.webp` is shown.
+  `hero-shelving-dark-room.webp` is shown.
 
   The original `hero` section is left untouched, so either can be used on the
   homepage.
@@ -30,15 +35,15 @@
     {% if section.settings.image %}
       {{
         section.settings.image
-        | image_url: width: 1600
-        | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.image.alt
+        | image_url: width: 2400
+        | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: section.settings.image.alt
       }}
     {% else %}
       <img
-        src="{{ 'hero-rack-dark.webp' | asset_url }}"
+        src="{{ 'hero-shelving-dark-room.webp' | asset_url }}"
         alt="{{ section.settings.heading | escape }}"
-        width="1254"
-        height="1254"
+        width="1672"
+        height="941"
         loading="eager"
         fetchpriority="high"
       >
@@ -105,20 +110,22 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: linear-gradient(90deg, #1f2120 0%, #2a2b2a 45%, #3d3d3d 100%);
+    background-color: #1c1d1c;
     color: #ffffff;
   }
 
   .hero-split__media {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     z-index: 0;
-    aspect-ratio: 1 / 1;
-    max-width: 60%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 16%);
+  }
+
+  /* Keeps the text readable whatever image is chosen. */
+  .hero-split__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(20, 21, 20, 0.55) 0%, rgba(20, 21, 20, 0.25) 35%, rgba(20, 21, 20, 0) 55%);
   }
 
   .hero-split__media img {
@@ -126,6 +133,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 80% center;
   }
 
   .hero-split__inner {
@@ -133,14 +141,40 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    min-height: clamp(34rem, 50vw, 50rem);
+    min-height: clamp(36rem, 56.25vw, 62rem);
     max-width: var(--page-width);
     margin: 0 auto;
     padding: 3.5rem var(--page-margin);
   }
 
+  /* Desktop: float the header over the hero, with the announcement bar above it. */
+  @media (min-width: 750px) {
+    body:has(.hero-split) .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background-color: transparent;
+    }
+
+    body:has(.announcement-bar):has(.hero-split) .header {
+      top: 2.4rem;
+    }
+
+    .hero-split__inner {
+      padding-top: calc(5rem + 3rem);
+    }
+  }
+
   .hero-split__content {
-    max-width: 38rem;
+    max-width: min(38rem, 44vw);
+  }
+
+  @media (max-width: 749px) {
+    .hero-split__content {
+      max-width: none;
+    }
   }
 
   .hero-split__eyebrow {
@@ -277,12 +311,21 @@
 
     .hero-split__media {
       position: relative;
+      inset: auto;
       order: 2;
       width: 100%;
-      max-width: none;
+      aspect-ratio: 1 / 1;
       margin-top: 0.5rem;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
+    }
+
+    .hero-split__media::after {
+      display: none;
+    }
+
+    .hero-split__media img {
+      object-position: 78% center;
     }
 
     .hero-split__inner {
