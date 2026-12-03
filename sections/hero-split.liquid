@@ -30,6 +30,10 @@
   endif
 
   assign hero_font = section.settings.font
+
+  # Commas and full stops in the heading are wrapped so they render smaller.
+  assign punct_comma = '<span class="hero-split__punct">,</span>'
+  assign punct_stop = '<span class="hero-split__punct">.</span>'
 %}
 
 {%- if hero_font -%}
@@ -77,16 +81,16 @@
       {% if section.settings.heading != blank %}
         <h1 class="hero-split__heading">
           {%- if has_highlight -%}
-            {{- heading_parts[0] | escape -}}
+            {{- heading_parts[0] | escape | replace: ',', punct_comma | replace: '.', punct_stop -}}
             <span class="hero-split__highlight">
-              {{- highlight | escape -}}
+              {{- highlight | escape | replace: ',', punct_comma | replace: '.', punct_stop -}}
               <svg class="hero-split__underline" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 15.5C48 9.5 120 5.5 197 6.5c1.6 0 2.2 2.2.6 2.6C130 11 62 14.5 6 20.5c-2.6.3-4.4-4.4-3-5Z" />
               </svg>
             </span>
-            {{- heading_parts[1] | escape -}}
+            {{- heading_parts[1] | escape | replace: ',', punct_comma | replace: '.', punct_stop -}}
           {%- else -%}
-            {{- heading | escape -}}
+            {{- heading | escape | replace: ',', punct_comma | replace: '.', punct_stop -}}
           {%- endif -%}
         </h1>
       {% endif %}
@@ -224,6 +228,10 @@
     text-transform: uppercase;
     color: #ffffff;
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-split__punct {
+    font-size: 0.7em;
   }
 
   .hero-split__highlight {
