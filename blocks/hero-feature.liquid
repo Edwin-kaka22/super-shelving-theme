@@ -11,13 +11,13 @@
   <span class="hero-feature__icon">
     {% case block.settings.icon %}
       {% when 'layers' %}
-        {{ 'icon-layers.svg' | inline_asset_content }}
+        {{ 'icon-hero-layers.svg' | inline_asset_content }}
       {% when 'gear' %}
-        {{ 'icon-gear.svg' | inline_asset_content }}
+        {{ 'icon-hero-gear.svg' | inline_asset_content }}
       {% when 'package' %}
-        {{ 'icon-package.svg' | inline_asset_content }}
+        {{ 'icon-hero-box.svg' | inline_asset_content }}
       {% when 'truck' %}
-        {{ 'icon-truck.svg' | inline_asset_content }}
+        {{ 'icon-hero-truck.svg' | inline_asset_content }}
       {% when 'pin' %}
         {{ 'icon-pin.svg' | inline_asset_content }}
       {% when 'tag' %}
@@ -40,7 +40,7 @@
     gap: 0.7rem;
     padding: 0 1.9rem;
     text-align: center;
-    --icon-stroke-width: 1.25;
+    --icon-stroke-width: 1.5;
   }
 
   .hero-feature + .hero-feature {
@@ -57,7 +57,7 @@
   }
 
   .hero-feature__icon svg {
-    width: 2.8rem;
+    width: auto;
     height: 2.8rem;
   }
 
@@ -79,7 +79,7 @@
     }
 
     .hero-feature__icon svg {
-      width: 2rem;
+      width: auto;
       height: 2rem;
     }
 
