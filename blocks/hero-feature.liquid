@@ -43,11 +43,13 @@
     --icon-stroke-width: 1.5;
   }
 
-  .hero-feature + .hero-feature {
+  /* Shopify wraps each block in a .shopify-block div, so dividers and the
+     first-item padding are keyed off that wrapper. */
+  .shopify-block + .shopify-block > .hero-feature {
     border-left: 1px solid rgba(255, 255, 255, 0.28);
   }
 
-  .hero-feature:first-child {
+  .shopify-block:first-child > .hero-feature {
     padding-left: 0;
   }
 
@@ -70,11 +72,11 @@
 
   @media (max-width: 749px) {
     .hero-feature,
-    .hero-feature:first-child {
+    .shopify-block:first-child > .hero-feature {
       padding: 0 0.5rem;
     }
 
-    .hero-feature + .hero-feature {
+    .shopify-block + .shopify-block > .hero-feature {
       border-left: 0;
     }
 
