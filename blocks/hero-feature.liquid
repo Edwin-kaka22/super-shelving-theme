@@ -10,6 +10,10 @@
 <div class="hero-feature" {{ block.shopify_attributes }}>
   <span class="hero-feature__icon">
     {% case block.settings.icon %}
+      {% when 'arm' %}
+        {{ 'icon-hero-arm.svg' | inline_asset_content }}
+      {% when 'tools' %}
+        {{ 'icon-hero-tools.svg' | inline_asset_content }}
       {% when 'layers' %}
         {{ 'icon-hero-layers.svg' | inline_asset_content }}
       {% when 'gear' %}
@@ -100,6 +104,8 @@
       "id": "icon",
       "label": "t:labels.icon",
       "options": [
+        { "value": "arm", "label": "t:options.icon.arm" },
+        { "value": "tools", "label": "t:options.icon.tools" },
         { "value": "layers", "label": "t:options.icon.layers" },
         { "value": "gear", "label": "t:options.icon.gear" },
         { "value": "package", "label": "t:options.icon.package" },

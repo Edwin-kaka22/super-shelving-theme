@@ -24,14 +24,14 @@
         "heavy-duty": {
           "type": "hero-feature",
           "settings": {
-            "icon": "layers",
+            "icon": "arm",
             "text": "Heavy-Duty\n& Durable"
           }
         },
         "easy-assembly": {
           "type": "hero-feature",
           "settings": {
-            "icon": "gear",
+            "icon": "tools",
             "text": "Easy\nAssembly"
           }
         },

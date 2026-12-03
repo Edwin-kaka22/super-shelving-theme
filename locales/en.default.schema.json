@@ -273,7 +273,9 @@
       "layers": "Layers",
       "search": "Search",
       "gear": "Gear",
-      "truck": "Delivery truck"
+      "truck": "Delivery truck",
+      "arm": "Flexed arm",
+      "tools": "Crossed tools"
     },
     "policy_source": {
       "custom": "The text box below",
