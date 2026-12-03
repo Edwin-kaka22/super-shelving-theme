@@ -42,8 +42,8 @@
       <img
         src="{{ 'hero-shelving-dark-room.webp' | asset_url }}"
         alt="{{ section.settings.heading | escape }}"
-        width="1717"
-        height="916"
+        width="2560"
+        height="1280"
         loading="eager"
         fetchpriority="high"
       >
@@ -135,9 +135,9 @@
     display: flex;
     align-items: center;
     /* At least as tall as the original homepage hero (1899 x 808 image) below
-       the menu, and tall enough to show the whole 16:9 background photo
+       the menu, and tall enough to show the whole 2:1 background photo
        without cropping. */
-    min-height: max(calc(42.55vw + var(--hero-split-overlap)), 56.25vw);
+    min-height: max(calc(42.55vw + var(--hero-split-overlap)), 50vw);
     max-width: var(--page-width);
     margin: 0 auto;
     padding: calc(2.5rem + var(--hero-split-overlap)) var(--page-margin) 2.5rem;
