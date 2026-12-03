@@ -1,9 +1,13 @@
 {% doc %}
-  Renders a dark full-width hero: a photo anchored to the right at full
-  height (fading into the dark background on its left edge) with text over
-  the left side (eyebrow, large heading with an optional yellow brush
-  underline on one word, subheading, a row of icon features, and two
-  buttons). Its height matches the original homepage hero.
+  Renders a full-width hero: a background photo with text over the left side
+  (eyebrow, large heading with an optional yellow brush underline on one
+  word, subheading, a row of icon features, and two buttons).
+
+  On desktop the photo runs up behind the site menu, which turns into a
+  see-through blurred ("liquid glass") strip, with the announcement bar just
+  below it. This uses `body:has(.hero-split)` rules, so other pages keep the
+  normal solid menu. The area below the menu matches the original homepage
+  hero's height.
 
   The word(s) in `heading_highlight` are found in the heading (last match,
   exact case) and get the yellow underline. Until a merchant picks an image,
@@ -103,35 +107,18 @@
 
 {% stylesheet %}
   .hero-split {
+    --hero-split-overlap: 0rem;
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    /* Matches the dark left edge of the default image, so the photo can sit
-       on the right at full height and blend into the background. */
-    background-color: #474545;
+    background-color: #2b2b2b;
     color: #ffffff;
   }
 
   .hero-split__media {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 0;
-    aspect-ratio: 1672 / 941;
-    max-width: 100%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 12%);
-  }
-
-  /* Keeps the text readable whatever image is chosen. */
-  .hero-split::after {
-    content: '';
-    position: absolute;
     inset: 0;
     z-index: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg, rgba(20, 21, 20, 0.6) 0%, rgba(20, 21, 20, 0.3) 35%, rgba(20, 21, 20, 0) 55%);
   }
 
   .hero-split__media img {
@@ -147,11 +134,46 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    /* Same height as the original homepage hero (1899 x 808 image). */
-    min-height: 42.55vw;
+    /* At least as tall as the original homepage hero (1899 x 808 image) below
+       the menu, and tall enough to show the whole 16:9 background photo
+       without cropping. */
+    min-height: max(calc(42.55vw + var(--hero-split-overlap)), 56.25vw);
     max-width: var(--page-width);
     margin: 0 auto;
-    padding: 2.5rem var(--page-margin);
+    padding: calc(2.5rem + var(--hero-split-overlap)) var(--page-margin) 2.5rem;
+  }
+
+  /* Desktop: the hero image runs up behind the menu (and the announcement
+     bar below it). The menu becomes a see-through "liquid glass" strip.
+     Only applies on pages that use this section. */
+  @media (min-width: 750px) {
+    body:has(.hero-split) .header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background-color: rgba(28, 29, 28, 0.18);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      backdrop-filter: blur(14px) saturate(150%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    body:has(.hero-split) .announcement-bar {
+      position: relative;
+      z-index: 19;
+      margin-top: 5rem;
+    }
+
+    .hero-split {
+      --hero-split-overlap: 5rem;
+      margin-top: -5rem;
+    }
+
+    body:has(.announcement-bar) .hero-split {
+      --hero-split-overlap: 7.4rem;
+      margin-top: -7.4rem;
+    }
   }
 
   .hero-split__content {
@@ -308,9 +330,6 @@
       mask-image: linear-gradient(180deg, transparent 0%, #000 18%);
     }
 
-    .hero-split::after {
-      display: none;
-    }
 
     .hero-split__media img {
       object-position: 78% center;
