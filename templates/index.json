@@ -118,7 +118,7 @@
             "label": "Corner Junctions",
             "details": "Reinforced corner junctions lock the frame square and stable under load.",
             "hotspot_x": 87,
-            "hotspot_y": 18,
+            "hotspot_y": 19,
             "box_side": "right",
             "box_y": 20
           }
@@ -128,7 +128,7 @@
           "settings": {
             "label": "Diagonal Bracing",
             "details": "X-braced uprights resist racking and twisting for a rigid frame.",
-            "hotspot_x": 17,
+            "hotspot_x": 19,
             "hotspot_y": 33,
             "box_side": "left",
             "box_y": 20
