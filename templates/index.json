@@ -118,7 +118,7 @@
             "label": "Corner Junctions",
             "details": "Reinforced corner junctions lock the frame square and stable under load.",
             "hotspot_x": 87,
-            "hotspot_y": 19,
+            "hotspot_y": 20,
             "box_side": "right",
             "box_y": 20
           }
@@ -139,8 +139,8 @@
           "settings": {
             "label": "Strong Uprights",
             "details": "Heavy-duty uprights with reinforced punch-outs give the frame lasting strength and stability.",
-            "hotspot_x": 88,
-            "hotspot_y": 45,
+            "hotspot_x": 87,
+            "hotspot_y": 50,
             "box_side": "right",
             "box_y": 58
           }
