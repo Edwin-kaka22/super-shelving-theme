@@ -61,8 +61,19 @@
         | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', alt: section.settings.image.alt
       }}
     {% else %}
+      {%- comment -%}
+        Full-width on desktop; on mobile the square crop shows half the
+        2:1 image, so it needs a source about twice the screen width.
+      {%- endcomment -%}
       <img
         src="{{ 'hero-shelving-dark-room.webp' | asset_url }}"
+        srcset="
+          {{ 'hero-shelving-dark-room-1280.webp' | asset_url }} 1280w,
+          {{ 'hero-shelving-dark-room-1920.webp' | asset_url }} 1920w,
+          {{ 'hero-shelving-dark-room.webp' | asset_url }} 2560w,
+          {{ 'hero-shelving-dark-room-4096.webp' | asset_url }} 4096w
+        "
+        sizes="(max-width: 749px) 200vw, 100vw"
         alt="{{ section.settings.heading | escape }}"
         width="2560"
         height="1280"
