@@ -251,7 +251,23 @@
             {% endif %}
           </div>
 
+          {% assign product_title_lower = product.title | downcase %}
           {% for block in section.blocks %}
+            {% liquid
+              assign show_block = true
+              if block.settings.title_filter != blank
+                assign show_block = false
+                assign filter_words = block.settings.title_filter | downcase | split: ','
+                for word in filter_words
+                  assign word = word | strip
+                  if word != blank and product_title_lower contains word
+                    assign show_block = true
+                    break
+                  endif
+                endfor
+              endif
+            %}
+            {% unless show_block %}{% continue %}{% endunless %}
             <details class="pdp__acc" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
               <summary class="pdp__acc-summary">
                 <span>{{ block.settings.heading }}</span>
@@ -1474,6 +1490,12 @@
           "id": "open",
           "label": "t:labels.open_by_default",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "title_filter",
+          "label": "t:labels.accordion_title_filter",
+          "info": "t:labels.accordion_title_filter_info"
         }
       ]
     }

@@ -37,11 +37,30 @@
           "settings": {
             "heading": "Assembly",
             "content": "<p>Our shelving uses a tool-free boltless design, so most units can be assembled solo in under 30 minutes.</p><p>Step-by-step guides are on our <a href=\"/pages/assembly-instructions\">Assembly Instructions</a> page.</p>",
-            "open": false
+            "open": false,
+            "title_filter": "MDF"
+          }
+        },
+        "assembly-steel-shelving": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Assembly",
+            "content": "<p>The uprights are assembled with screws, then the shelves simply click into place at the heights you choose.</p><p>Step-by-step guides are on our <a href=\"/pages/assembly-instructions\">Assembly Instructions</a> page.</p>",
+            "open": false,
+            "title_filter": "Steel Shelving"
+          }
+        },
+        "assembly-workbench": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Assembly",
+            "content": "<p>Step-by-step guides are on our <a href=\"/pages/assembly-instructions\">Assembly Instructions</a> page.</p>",
+            "open": false,
+            "title_filter": "Workbench"
           }
         }
       },
-      "block_order": ["delivery", "warranty", "assembly"],
+      "block_order": ["delivery", "warranty", "assembly", "assembly-steel-shelving", "assembly-workbench"],
       "settings": {}
     },
     "product-category-grid": {
