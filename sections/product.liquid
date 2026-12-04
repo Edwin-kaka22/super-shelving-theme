@@ -183,6 +183,12 @@
         {% endif %}
 
         <div class="pdp__glance" data-glance hidden></div>
+        <template data-glance-icon="size">{{ 'icon-spec-ruler.svg' | inline_asset_content }}</template>
+        <template data-glance-icon="load">{{ 'icon-spec-weight.svg' | inline_asset_content }}</template>
+        <template data-glance-icon="levels">{{ 'icon-hero-layers.svg' | inline_asset_content }}</template>
+        <template data-glance-icon="weight">{{ 'icon-hero-box.svg' | inline_asset_content }}</template>
+        <template data-glance-icon="material">{{ 'icon-spec-beam.svg' | inline_asset_content }}</template>
+        <template data-glance-icon="colour">{{ 'icon-spec-colour.svg' | inline_asset_content }}</template>
 
         {% form 'product', product, class: 'pdp__form', data-product-form: '' %}
           {% if product.variants.size > 1 %}
@@ -279,7 +285,18 @@
       "lowStock": {{ 'collections.general.low_stock' | t: count: '__COUNT__' | json }},
       "inStock": {{ 'collections.general.in_stock' | t: count: '__COUNT__' | json }},
       "descriptionTitle": {{ 'products.product.description' | t | json }},
-      "specsTitle": {{ 'products.product.specifications' | t | json }}
+      "specsTitle": {{ 'products.product.specifications' | t | json }},
+      "glanceSize": {{ 'products.glance.size' | t | json }},
+      "glanceLoad": {{ 'products.glance.load' | t | json }},
+      "glanceTotal": {{ 'products.glance.total' | t: value: '__VALUE__' | json }},
+      "glancePerLevel": {{ 'products.glance.per_level' | t: value: '__VALUE__' | json }},
+      "glanceLevels": {{ 'products.glance.levels' | t: count: '__VALUE__' | json }},
+      "glanceAdjustable": {{ 'products.glance.adjustable' | t | json }},
+      "glanceShelfLevels": {{ 'products.glance.shelf_levels' | t | json }},
+      "glanceWeight": {{ 'products.glance.weight' | t | json }},
+      "glanceMaterial": {{ 'products.glance.material' | t | json }},
+      "glancePowderCoated": {{ 'products.glance.powder_coated_steel' | t | json }},
+      "glanceColour": {{ 'products.glance.colour' | t | json }}
     }
   </script>
 
@@ -631,10 +648,11 @@
     color: #6b6b6e;
   }
 
-  /* Tiles share one row, sized to their text. On phones the first tile (Size)
-     takes its own row and the rest sit side by side below it. */
+  /* "At a glance" spec tiles: 2 x 2 grid, each with a yellow icon badge, a
+     bold value and a small grey caption. An odd last tile spans the row. */
   .pdp__glance {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
     margin-top: 1.4rem;
   }
@@ -644,44 +662,71 @@
   }
 
   .pdp__glance-tile {
-    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     min-width: 0;
-    padding: 0.7rem 0.85rem;
+    padding: 0.75rem 0.9rem;
     border-radius: 0.6rem;
     background-color: #f4f4f5;
   }
 
-  @media (max-width: 749px) {
-    .pdp__glance {
-      flex-wrap: wrap;
-    }
-
-    .pdp__glance-tile {
-      flex: 1 1 0;
-      min-width: 0;
-    }
-
-    .pdp__glance-tile:first-child {
-      flex-basis: 100%;
-    }
+  .pdp__glance-tile:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
-  .pdp__glance-label {
-    display: block;
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #9a9a9d;
+  .pdp__glance-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background-color: #f5c02e;
+    color: #1f2120;
+    --icon-stroke-width: 1.6;
+  }
+
+  .pdp__glance-icon svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .pdp__glance-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
   .pdp__glance-value {
-    display: block;
-    margin-top: 0.15rem;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 700;
-    text-transform: uppercase;
+    line-height: 1.25;
     color: #1f2120;
+  }
+
+  .pdp__glance-caption {
+    margin-top: 0.1rem;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    color: #6b6b6e;
+  }
+
+  @media (max-width: 749px) {
+    .pdp__glance-tile {
+      gap: 0.6rem;
+      padding: 0.7rem;
+    }
+
+    .pdp__glance-icon {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+
+    .pdp__glance-value {
+      font-size: 0.82rem;
+    }
   }
 
   .pdp__form {
@@ -1319,7 +1364,7 @@
       return table;
     }
 
-    function buildGlance(rows) {
+    function buildGlance(rows, sourceText) {
       var glance = root.querySelector('[data-glance]');
       if (!glance || !rows.length) return;
 
@@ -1327,38 +1372,97 @@
         return rows.filter(function (row) { return pattern.test(row[0]); })[0];
       }
 
-      // Total and per-shelf load share one tile: "800kg (200kg per level)".
-      var perShelfLoad = find(/^load capacity$/i);
-      var totalLoad = find(/^total load capacity$/i);
-      var loadRow = totalLoad || perShelfLoad;
-      if (totalLoad && perShelfLoad) {
-        loadRow = ['Load Capacity', totalLoad[1] + ' (' + perShelfLoad[1].replace(/\bshelf\b/i, 'level') + ')'];
+      function fill(key, value) {
+        return (i18n[key] || '__VALUE__').replace('__VALUE__', value);
       }
 
-      var picks = [
-        { row: find(/^size$/i) },
-        { row: loadRow },
-        { row: find(/^(levels|weight)$/i) || find(/^colou?r$/i) }
-      ].filter(function (pick) { return pick.row; });
+      var tiles = [];
 
-      if (!picks.length) return;
+      // Size: "1800mm (H) x 2000mm (W) x 600mm (D)" -> "1800 × 2000 × 600mm", caption "H × W × D".
+      var size = find(/^size$/i);
+      if (size) {
+        var parts = [];
+        size[1].replace(/(\d+(?:\.\d+)?)\s*mm\s*\(([a-z])\)/gi, function (match, num, axis) {
+          parts.push([num, axis.toUpperCase()]);
+        });
+        if (parts.length >= 2) {
+          tiles.push({
+            icon: 'size',
+            value: parts.map(function (p) { return p[0]; }).join(' × ') + 'mm',
+            caption: parts.map(function (p) { return p[1]; }).join(' × ')
+          });
+        } else {
+          tiles.push({ icon: 'size', value: size[1], caption: i18n.glanceSize });
+        }
+      }
 
-      picks.forEach(function (pick) {
+      // Load: "800kg total" with "200kg per level" underneath.
+      var perLevel = find(/^load capacity$/i);
+      var total = find(/^total load capacity$/i);
+      if (total && perLevel) {
+        tiles.push({
+          icon: 'load',
+          value: fill('glanceTotal', total[1]),
+          caption: fill('glancePerLevel', perLevel[1].replace(/\s*per\s+(shelf|layer|level|tier)\b.*$/i, ''))
+        });
+      } else if (total || perLevel) {
+        tiles.push({ icon: 'load', value: (total || perLevel)[1], caption: i18n.glanceLoad });
+      }
+
+      // Levels: from the spec row, or a "5 Layers" style mention elsewhere.
+      var levels = find(/^levels$/i);
+      var levelsCount = levels ? (levels[1].match(/\d+/) || [])[0] : null;
+      if (!levelsCount) {
+        var mention = (sourceText || '').match(/\b(\d+)\s*(?:layers|levels|tiers)\b/i);
+        if (mention) levelsCount = mention[1];
+      }
+      if (levelsCount) {
+        tiles.push({
+          icon: 'levels',
+          value: fill('glanceLevels', levelsCount),
+          caption: /adjustable/i.test(levels ? levels[1] : sourceText || '') ? i18n.glanceAdjustable : i18n.glanceShelfLevels
+        });
+      }
+
+      var weight = find(/^weight$/i);
+      if (weight) tiles.push({ icon: 'weight', value: weight[1], caption: i18n.glanceWeight });
+
+      // Powder-coated products show the material; others show their colour.
+      var colour = find(/^colou?r$/i);
+      if (colour && /powder[\s-]*coat/i.test(colour[1])) {
+        tiles.push({ icon: 'material', value: i18n.glancePowderCoated, caption: i18n.glanceMaterial });
+      } else if (colour) {
+        tiles.push({ icon: 'colour', value: colour[1], caption: i18n.glanceColour });
+      }
+
+      tiles = tiles.slice(0, 4);
+      if (!tiles.length) return;
+
+      tiles.forEach(function (data) {
         var tile = document.createElement('div');
         tile.className = 'pdp__glance-tile';
-        var label = document.createElement('span');
-        label.className = 'pdp__glance-label';
-        label.textContent = pick.row[0];
+
+        var icon = document.createElement('span');
+        icon.className = 'pdp__glance-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        var template = root.querySelector('template[data-glance-icon="' + data.icon + '"]');
+        if (template) icon.appendChild(template.content.cloneNode(true));
+
+        var text = document.createElement('span');
+        text.className = 'pdp__glance-text';
         var value = document.createElement('span');
         value.className = 'pdp__glance-value';
-        var displayValue = pick.row[1];
-        if (/^levels$/i.test(pick.row[0])) {
-          var levelsMatch = displayValue.match(/\d+/);
-          if (levelsMatch) displayValue = levelsMatch[0] + ' Adjustable levels';
+        value.textContent = data.value;
+        text.appendChild(value);
+        if (data.caption) {
+          var caption = document.createElement('span');
+          caption.className = 'pdp__glance-caption';
+          caption.textContent = data.caption;
+          text.appendChild(caption);
         }
-        value.textContent = displayValue;
-        tile.appendChild(label);
-        tile.appendChild(value);
+
+        tile.appendChild(icon);
+        tile.appendChild(text);
         glance.appendChild(tile);
       });
 
@@ -1369,6 +1473,8 @@
     var source = root.querySelector('[data-description-source]');
 
     if (host && source) {
+      // Read before the description is moved into the dropdowns below.
+      var sourceText = clean(source.textContent);
       var nodes = Array.prototype.slice.call(source.children);
       if (nodes.length === 1 && /^div$/i.test(nodes[0].tagName)) {
         nodes = Array.prototype.slice.call(nodes[0].children);
@@ -1428,7 +1534,7 @@
       if (accordions.length) {
         host.innerHTML = '';
         accordions.forEach(function (accordion) { host.appendChild(accordion); });
-        buildGlance(specRows);
+        buildGlance(specRows, sourceText);
       } else {
         source.style.display = 'block';
       }
