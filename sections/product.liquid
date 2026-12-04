@@ -803,8 +803,17 @@
     border-color: #4a7c6f;
   }
 
+  /* Rounded to match the pill-shaped Add to cart button. Shopify's express
+     checkout buttons (Shop Pay, PayPal...) read these variables. */
   .pdp__payment {
     margin-top: 0.75rem;
+    --shopify-accelerated-checkout-button-border-radius: 24px;
+    --shopify-accelerated-checkout-button-block-size: 48px;
+  }
+
+  .pdp__payment .shopify-payment-button__button {
+    border-radius: 24px;
+    overflow: hidden;
   }
 
   .pdp__payment .shopify-payment-button__more-options {
