@@ -1373,15 +1373,16 @@
       if (!tiles.length) return;
 
       // Writes text with each " x " separator shrunk, e.g. "2000 x 2000 x 600mm".
-      function setText(el, text) {
+      // With `tight`, the spaces around the x are dropped, e.g. "(HxWxD)".
+      function setText(el, text, tight) {
         String(text).split(/ x /i).forEach(function (piece, index) {
           if (index > 0) {
             var times = document.createElement('span');
             times.className = 'pdp__glance-x';
             times.textContent = 'x';
-            el.appendChild(document.createTextNode(' '));
+            if (!tight) el.appendChild(document.createTextNode(' '));
             el.appendChild(times);
-            el.appendChild(document.createTextNode(' '));
+            if (!tight) el.appendChild(document.createTextNode(' '));
           }
           el.appendChild(document.createTextNode(piece));
         });
@@ -1392,7 +1393,7 @@
         tile.className = 'pdp__glance-tile';
         var label = document.createElement('span');
         label.className = 'pdp__glance-label';
-        setText(label, data.label);
+        setText(label, data.label, true);
         var value = document.createElement('span');
         value.className = 'pdp__glance-value';
         setText(value, data.value);
