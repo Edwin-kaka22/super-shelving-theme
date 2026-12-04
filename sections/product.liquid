@@ -1314,20 +1314,21 @@
 
       var tiles = [];
 
-      // Size: "1800mm (H) x 2000mm (W) x 600mm (D)" -> "1800 (H) x 2000 (W) x 600mm (D)".
+      // Size: "1800mm (H) x 2000mm (W) x 600mm (D)" -> label "Size (H x W x D)",
+      // value "1800 x 2000 x 600mm".
       var size = find(/^size$/i);
       if (size) {
         var parts = [];
         size[1].replace(/(\d+(?:\.\d+)?)\s*mm\s*\(([a-z])\)/gi, function (match, num, axis) {
           parts.push([num, axis.toUpperCase()]);
         });
+        var sizeLabel = size[0];
         var sizeValue = size[1];
         if (parts.length >= 2) {
-          sizeValue = parts.map(function (part, index) {
-            return part[0] + (index === parts.length - 1 ? 'mm' : '') + ' (' + part[1] + ')';
-          }).join(' x ');
+          sizeLabel = size[0] + ' (' + parts.map(function (part) { return part[1]; }).join(' x ') + ')';
+          sizeValue = parts.map(function (part) { return part[0]; }).join(' x ') + 'mm';
         }
-        tiles.push({ label: size[0], value: sizeValue });
+        tiles.push({ label: sizeLabel, value: sizeValue });
       }
 
       // Total and per-shelf load share one tile: "800kg (200kg per level)".
