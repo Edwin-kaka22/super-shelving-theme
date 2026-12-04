@@ -633,7 +633,7 @@
 
   .pdp__glance {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--glance-cols, 3), minmax(0, 1fr));
     gap: 0.6rem;
     margin-top: 1.4rem;
   }
@@ -1313,14 +1313,24 @@
         return rows.filter(function (row) { return pattern.test(row[0]); })[0];
       }
 
+      // Total and per-shelf load share one tile: "800kg (200kg per level)".
+      var perShelfLoad = find(/^load capacity$/i);
+      var totalLoad = find(/^total load capacity$/i);
+      var loadRow = totalLoad || perShelfLoad;
+      if (totalLoad && perShelfLoad) {
+        loadRow = ['Load Capacity', totalLoad[1] + ' (' + perShelfLoad[1].replace(/\bshelf\b/i, 'level') + ')'];
+      }
+
       var picks = [
         { row: find(/^size$/i), wide: true },
-        { row: find(/^load capacity$/i) },
-        { row: find(/^total load capacity$/i) },
+        { row: loadRow },
         { row: find(/^(levels|weight)$/i) || find(/^colou?r$/i) }
       ].filter(function (pick) { return pick.row; });
 
       if (!picks.length) return;
+
+      var narrowCount = picks.filter(function (pick) { return !pick.wide; }).length;
+      glance.style.setProperty('--glance-cols', narrowCount || 1);
 
       picks.forEach(function (pick) {
         var tile = document.createElement('div');
