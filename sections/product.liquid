@@ -631,9 +631,10 @@
     color: #6b6b6e;
   }
 
+  /* Tiles share one row, sized to their text. On phones the first tile (Size)
+     takes its own row and the rest sit side by side below it. */
   .pdp__glance {
-    display: grid;
-    grid-template-columns: repeat(var(--glance-cols, 3), minmax(0, 1fr));
+    display: flex;
     gap: 0.6rem;
     margin-top: 1.4rem;
   }
@@ -643,13 +644,26 @@
   }
 
   .pdp__glance-tile {
+    flex: 1 1 auto;
+    min-width: 0;
     padding: 0.7rem 0.85rem;
     border-radius: 0.6rem;
     background-color: #f4f4f5;
   }
 
-  .pdp__glance-tile--wide {
-    grid-column: 1 / -1;
+  @media (max-width: 749px) {
+    .pdp__glance {
+      flex-wrap: wrap;
+    }
+
+    .pdp__glance-tile {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .pdp__glance-tile:first-child {
+      flex-basis: 100%;
+    }
   }
 
   .pdp__glance-label {
@@ -1322,19 +1336,16 @@
       }
 
       var picks = [
-        { row: find(/^size$/i), wide: true },
+        { row: find(/^size$/i) },
         { row: loadRow },
         { row: find(/^(levels|weight)$/i) || find(/^colou?r$/i) }
       ].filter(function (pick) { return pick.row; });
 
       if (!picks.length) return;
 
-      var narrowCount = picks.filter(function (pick) { return !pick.wide; }).length;
-      glance.style.setProperty('--glance-cols', narrowCount || 1);
-
       picks.forEach(function (pick) {
         var tile = document.createElement('div');
-        tile.className = 'pdp__glance-tile' + (pick.wide ? ' pdp__glance-tile--wide' : '');
+        tile.className = 'pdp__glance-tile';
         var label = document.createElement('span');
         label.className = 'pdp__glance-label';
         label.textContent = pick.row[0];
