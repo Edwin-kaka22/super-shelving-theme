@@ -673,6 +673,11 @@
     color: #1f2120;
   }
 
+  .pdp__glance-x {
+    font-size: 0.75em;
+    text-transform: lowercase;
+  }
+
   .pdp__form {
     margin-top: 1.5rem;
   }
@@ -1367,15 +1372,30 @@
       tiles = tiles.slice(0, 4);
       if (!tiles.length) return;
 
+      // Writes text with each " x " separator shrunk, e.g. "2000 x 2000 x 600mm".
+      function setText(el, text) {
+        String(text).split(/ x /i).forEach(function (piece, index) {
+          if (index > 0) {
+            var times = document.createElement('span');
+            times.className = 'pdp__glance-x';
+            times.textContent = 'x';
+            el.appendChild(document.createTextNode(' '));
+            el.appendChild(times);
+            el.appendChild(document.createTextNode(' '));
+          }
+          el.appendChild(document.createTextNode(piece));
+        });
+      }
+
       tiles.forEach(function (data) {
         var tile = document.createElement('div');
         tile.className = 'pdp__glance-tile';
         var label = document.createElement('span');
         label.className = 'pdp__glance-label';
-        label.textContent = data.label;
+        setText(label, data.label);
         var value = document.createElement('span');
         value.className = 'pdp__glance-value';
-        value.textContent = data.value;
+        setText(value, data.value);
         tile.appendChild(label);
         tile.appendChild(value);
         glance.appendChild(tile);
