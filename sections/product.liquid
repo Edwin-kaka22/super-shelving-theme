@@ -637,10 +637,10 @@
     color: #6b6b6e;
   }
 
-  /* "At a glance" spec tiles: Size across the top, the rest in a row below. */
+  /* "At a glance" spec tiles: an even 2 x 2 grid (an odd last tile spans the row). */
   .pdp__glance {
     display: grid;
-    grid-template-columns: repeat(var(--glance-cols, 3), minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.6rem;
     margin-top: 1.4rem;
   }
@@ -655,7 +655,7 @@
     background-color: #f4f4f5;
   }
 
-  .pdp__glance-tile--wide {
+  .pdp__glance-tile:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -1326,8 +1326,21 @@
 
       var tiles = [];
 
+      // Size: "1800mm (H) x 2000mm (W) x 600mm (D)" -> "1800 (H) x 2000 (W) x 600mm (D)".
       var size = find(/^size$/i);
-      if (size) tiles.push({ label: size[0], value: size[1], wide: true });
+      if (size) {
+        var parts = [];
+        size[1].replace(/(\d+(?:\.\d+)?)\s*mm\s*\(([a-z])\)/gi, function (match, num, axis) {
+          parts.push([num, axis.toUpperCase()]);
+        });
+        var sizeValue = size[1];
+        if (parts.length >= 2) {
+          sizeValue = parts.map(function (part, index) {
+            return part[0] + (index === parts.length - 1 ? 'mm' : '') + ' (' + part[1] + ')';
+          }).join(' x ');
+        }
+        tiles.push({ label: size[0], value: sizeValue });
+      }
 
       // Total and per-shelf load share one tile: "800kg (200kg per level)".
       var perLevel = find(/^load capacity$/i);
@@ -1365,12 +1378,9 @@
       tiles = tiles.slice(0, 4);
       if (!tiles.length) return;
 
-      var narrowCount = tiles.filter(function (data) { return !data.wide; }).length;
-      glance.style.setProperty('--glance-cols', narrowCount || 1);
-
       tiles.forEach(function (data) {
         var tile = document.createElement('div');
-        tile.className = 'pdp__glance-tile' + (data.wide ? ' pdp__glance-tile--wide' : '');
+        tile.className = 'pdp__glance-tile';
         var label = document.createElement('span');
         label.className = 'pdp__glance-label';
         label.textContent = data.label;
