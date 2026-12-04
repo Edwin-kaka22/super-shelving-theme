@@ -64,21 +64,69 @@
             "steel-shelving-large-box1": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "2M x 2M x 0.6M - Box 1 of 2",
-                "dimensions": "100 x 60 x 8 cm",
-                "weight": "20kg"
+                "name": "2M x 2M x 0.6M - Box 1 of 4",
+                "dimensions": "201 x 17 x 4 cm",
+                "weight": "5.15kg"
               }
             },
             "steel-shelving-large-box2": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "2M x 2M x 0.6M - Box 2 of 2",
-                "dimensions": "210 x 65 x 10 cm",
-                "weight": "18kg"
+                "name": "2M x 2M x 0.6M - Box 2 of 4",
+                "dimensions": "93 x 17 x 5 cm",
+                "weight": "2.9kg"
+              }
+            },
+            "steel-shelving-large-box3": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 2M x 0.6M - Box 3 of 4",
+                "dimensions": "193 x 19 x 19 cm",
+                "weight": "12.55kg"
+              }
+            },
+            "steel-shelving-large-box4": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 2M x 0.6M - Box 4 of 4",
+                "dimensions": "93 x 56 x 16 cm",
+                "weight": "13.75kg"
+              }
+            },
+            "steel-shelving-wide15-box1": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 1.5M x 0.6M - Box 1 of 4",
+                "dimensions": "201 x 17 x 4 cm",
+                "weight": "5.15kg"
+              }
+            },
+            "steel-shelving-wide15-box2": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 1.5M x 0.6M - Box 2 of 4",
+                "dimensions": "93 x 17 x 5 cm",
+                "weight": "2.9kg"
+              }
+            },
+            "steel-shelving-wide15-box3": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 1.5M x 0.6M - Box 3 of 4",
+                "dimensions": "143 x 19 x 20 cm",
+                "weight": "9.45kg"
+              }
+            },
+            "steel-shelving-wide15-box4": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "2M x 1.5M x 0.6M - Box 4 of 4",
+                "dimensions": "69 x 57 x 17 cm",
+                "weight": "10.25kg"
               }
             }
           },
-          "block_order": ["steel-shelving-small-box1", "steel-shelving-small-box2", "steel-shelving-large-box1", "steel-shelving-large-box2"],
+          "block_order": ["steel-shelving-small-box1", "steel-shelving-small-box2", "steel-shelving-wide15-box1", "steel-shelving-wide15-box2", "steel-shelving-wide15-box3", "steel-shelving-wide15-box4", "steel-shelving-large-box1", "steel-shelving-large-box2", "steel-shelving-large-box3", "steel-shelving-large-box4"],
           "settings": {
             "heading": "Steel Shelving Racks",
             "description": "Approximate boxed dimensions and weight:"

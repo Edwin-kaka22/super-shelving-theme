@@ -6,7 +6,26 @@
   {% content_for 'block', type: 'pickup-guide-dimension-row', id: 'pickup-guide-dimension-row-1' %}
 {% enddoc %}
 
-<div class="pickup-guide-dimensions__row{% if block.settings.name contains 'Box 2 of 2' %} pickup-guide-dimensions__row--paired{% endif %}" {{ block.shopify_attributes }}>
+{%- liquid
+  # Box 2, 3, 4... of a multi-box item sit tight under Box 1; the last box
+  # of the item ("Box 4 of 4") gets extra space below it before the next item.
+  assign paired = false
+  assign group_end = false
+  if block.settings.name contains 'Box '
+    if block.settings.name contains ' of '
+      unless block.settings.name contains 'Box 1 of'
+        assign paired = true
+      endunless
+      assign box_numbers = block.settings.name | split: 'Box ' | last | split: ' of '
+      assign box_this = box_numbers[0] | strip
+      assign box_total = box_numbers[1] | strip
+      if box_this == box_total
+        assign group_end = true
+      endif
+    endif
+  endif
+-%}
+<div class="pickup-guide-dimensions__row{% if paired %} pickup-guide-dimensions__row--paired{% endif %}{% if group_end %} pickup-guide-dimensions__row--group-end{% endif %}" {{ block.shopify_attributes }}>
   <span>{{ block.settings.name }}</span>
   <span>{{ block.settings.dimensions }}</span>
   <span>{{ block.settings.weight }}</span>
