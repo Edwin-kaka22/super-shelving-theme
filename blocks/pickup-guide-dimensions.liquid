@@ -112,8 +112,10 @@
     padding-top: 0.35rem;
   }
 
-  .pickup-guide-dimensions__row--group-end {
-    padding-bottom: 1.4rem;
+  /* Thin divider between sizes (after the last box of each item). Rows are
+     wrapped in .shopify-block, so the wrapper decides which one is last. */
+  .pickup-guide-dimensions__table .shopify-block:not(:last-child) > .pickup-guide-dimensions__row--group-end {
+    border-bottom: 1px solid #e5e5e7;
   }
 
   .pickup-guide-dimensions__row--head {
