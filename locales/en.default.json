@@ -157,17 +157,12 @@
   },
   "products": {
     "glance": {
-      "size": "Dimensions",
-      "load": "Load capacity",
-      "total": "{{ value }} total",
+      "load_capacity": "Load capacity",
       "per_level": "{{ value }} per level",
       "levels": "{{ count }} levels",
-      "adjustable": "Adjustable heights",
-      "shelf_levels": "Shelf levels",
-      "weight": "Unit weight",
+      "adjustable_levels": "{{ count }} adjustable levels",
       "material": "Material",
-      "powder_coated_steel": "Powder-coated steel",
-      "colour": "Colour"
+      "powder_coated_steel": "Powder-coated steel"
     },
     "product": {
       "breadcrumbs": "Breadcrumb",
