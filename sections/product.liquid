@@ -926,6 +926,14 @@
     color: #1f2120;
   }
 
+  /* Bold italic taglines (e.g. "MORE ROOM, LESS MESS.") keep the body text colour. */
+  .pdp__description em b,
+  .pdp__description em strong,
+  .pdp__description b:has(> em),
+  .pdp__description strong:has(> em) {
+    color: inherit;
+  }
+
   .pdp__description a {
     color: #1f2120;
     text-decoration: underline;
