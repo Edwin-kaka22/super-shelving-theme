@@ -20,7 +20,7 @@
           "type": "accordion",
           "settings": {
             "heading": "Delivery & pickup",
-            "content": "<p>We offer cheap, fast delivery anywhere in Victoria. Exact rates are calculated at checkout based on your postcode and order size.</p><p>Prefer to collect? Local pickup is available same-day from our Moonee Ponds warehouse in Melbourne.</p>",
+            "content": "<p>We offer cheap and fast delivery anywhere in Victoria. Exact rates are calculated at checkout based on your postcode and order size.</p><p>Prefer to collect? Local pickup is available same-day from our Moonee Ponds warehouse in Melbourne.</p>",
             "open": false
           }
         },
