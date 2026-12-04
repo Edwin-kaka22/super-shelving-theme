@@ -49,7 +49,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "1.8M x 2M x 0.6M - Box 1 of 4",
-                "dimensions": "201 x 17 x 4 cm",
+                "dimensions": "201 x 17 x 4cm",
                 "weight": "5.15kg"
               }
             },
@@ -57,7 +57,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "1.8M x 2M x 0.6M - Box 2 of 4",
-                "dimensions": "93 x 17 x 5 cm",
+                "dimensions": "93 x 17 x 5cm",
                 "weight": "2.9kg"
               }
             },
@@ -65,7 +65,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "1.8M x 2M x 0.6M - Box 3 of 4",
-                "dimensions": "193 x 19 x 19 cm",
+                "dimensions": "193 x 19 x 19cm",
                 "weight": "12.55kg"
               }
             },
@@ -73,7 +73,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "1.8M x 2M x 0.6M - Box 4 of 4",
-                "dimensions": "93 x 56 x 16 cm",
+                "dimensions": "93 x 56 x 16cm",
                 "weight": "13.75kg"
               }
             },
@@ -81,7 +81,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 2M x 0.6M - Box 1 of 4",
-                "dimensions": "201 x 17 x 4 cm",
+                "dimensions": "201 x 17 x 4cm",
                 "weight": "5.15kg"
               }
             },
@@ -89,7 +89,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 2M x 0.6M - Box 2 of 4",
-                "dimensions": "93 x 17 x 5 cm",
+                "dimensions": "93 x 17 x 5cm",
                 "weight": "2.9kg"
               }
             },
@@ -97,7 +97,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 2M x 0.6M - Box 3 of 4",
-                "dimensions": "193 x 19 x 19 cm",
+                "dimensions": "193 x 19 x 19cm",
                 "weight": "12.55kg"
               }
             },
@@ -105,7 +105,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 2M x 0.6M - Box 4 of 4",
-                "dimensions": "93 x 56 x 16 cm",
+                "dimensions": "93 x 56 x 16cm",
                 "weight": "13.75kg"
               }
             },
@@ -113,7 +113,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 1.5M x 0.6M - Box 1 of 4",
-                "dimensions": "201 x 17 x 4 cm",
+                "dimensions": "201 x 17 x 4cm",
                 "weight": "5.15kg"
               }
             },
@@ -121,7 +121,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 1.5M x 0.6M - Box 2 of 4",
-                "dimensions": "93 x 17 x 5 cm",
+                "dimensions": "93 x 17 x 5cm",
                 "weight": "2.9kg"
               }
             },
@@ -129,7 +129,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 1.5M x 0.6M - Box 3 of 4",
-                "dimensions": "143 x 19 x 20 cm",
+                "dimensions": "143 x 19 x 20cm",
                 "weight": "9.45kg"
               }
             },
@@ -137,7 +137,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 1.5M x 0.6M - Box 4 of 4",
-                "dimensions": "69 x 57 x 17 cm",
+                "dimensions": "69 x 57 x 17cm",
                 "weight": "10.25kg"
               }
             }
@@ -155,7 +155,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "150 x 90 x 60cm - Box 1 of 2",
-                "dimensions": "90 x 60 x 10 cm",
+                "dimensions": "90 x 60 x 10cm",
                 "weight": "16kg"
               }
             },
@@ -163,7 +163,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "150 x 90 x 60cm - Box 2 of 2",
-                "dimensions": "150 x 60 x 12 cm",
+                "dimensions": "150 x 60 x 12cm",
                 "weight": "12kg"
               }
             },
@@ -171,7 +171,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "200 x 90 x 60cm - Box 1 of 2",
-                "dimensions": "90 x 60 x 10 cm",
+                "dimensions": "90 x 60 x 10cm",
                 "weight": "16kg"
               }
             },
@@ -179,7 +179,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "200 x 90 x 60cm - Box 2 of 2",
-                "dimensions": "200 x 60 x 12 cm",
+                "dimensions": "200 x 60 x 12cm",
                 "weight": "16kg"
               }
             }
@@ -197,7 +197,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "150 x 70 x 30cm",
-                "dimensions": "150 x 75 x 8 cm",
+                "dimensions": "150 x 75 x 8cm",
                 "weight": "18kg"
               }
             },
@@ -205,7 +205,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "180 x 90 x 40cm",
-                "dimensions": "180 x 95 x 8 cm",
+                "dimensions": "180 x 95 x 8cm",
                 "weight": "20kg"
               }
             },
@@ -213,7 +213,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "180 x 120 x 45cm",
-                "dimensions": "180 x 95 x 9 cm",
+                "dimensions": "180 x 95 x 9cm",
                 "weight": "24kg"
               }
             },
@@ -221,7 +221,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "180 x 150 x 45cm",
-                "dimensions": "180 x 95 x 10 cm",
+                "dimensions": "180 x 95 x 10cm",
                 "weight": "27kg"
               }
             }
