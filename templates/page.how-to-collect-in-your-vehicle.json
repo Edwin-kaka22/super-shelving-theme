@@ -142,7 +142,7 @@
               }
             }
           },
-          "block_order": ["steel-shelving-small-box1", "steel-shelving-small-box2", "steel-shelving-small-box3", "steel-shelving-small-box4", "steel-shelving-wide15-box1", "steel-shelving-wide15-box2", "steel-shelving-wide15-box3", "steel-shelving-wide15-box4", "steel-shelving-large-box1", "steel-shelving-large-box2", "steel-shelving-large-box3", "steel-shelving-large-box4"],
+          "block_order": ["steel-shelving-large-box1", "steel-shelving-large-box2", "steel-shelving-large-box3", "steel-shelving-large-box4", "steel-shelving-wide15-box1", "steel-shelving-wide15-box2", "steel-shelving-wide15-box3", "steel-shelving-wide15-box4", "steel-shelving-small-box1", "steel-shelving-small-box2", "steel-shelving-small-box3", "steel-shelving-small-box4"],
           "settings": {
             "heading": "Steel Shelving Racks",
             "description": "Approximate boxed dimensions and weight:"
