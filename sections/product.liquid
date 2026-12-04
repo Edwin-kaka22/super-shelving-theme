@@ -429,17 +429,6 @@
     object-fit: contain;
   }
 
-  @media (hover: hover) {
-    .pdp__main-image img {
-      cursor: zoom-in;
-      transition: transform 0.2s ease;
-    }
-
-    .pdp__main-image.is-zoomed img {
-      transform: scale(1.9);
-    }
-  }
-
   .pdp__badge {
     position: absolute;
     z-index: 1;
@@ -1071,7 +1060,6 @@
 
     /* Gallery */
 
-    var stage = root.querySelector('[data-gallery-stage]');
     var mainImage = root.querySelector('[data-gallery-main]');
     var thumbsEl = root.querySelector('[data-gallery-thumbs]');
     var thumbs = Array.prototype.slice.call(root.querySelectorAll('[data-gallery-thumb]'));
@@ -1110,30 +1098,6 @@
     var nextBtn = root.querySelector('[data-gallery-next]');
     if (prevBtn) prevBtn.addEventListener('click', function () { showImage(activeIndex - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { showImage(activeIndex + 1); });
-
-    if (stage && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-      var overControl = function (event) {
-        return !!(event.target.closest && event.target.closest('.pdp__arrow, .pdp__counter, .pdp__badge'));
-      };
-
-      stage.addEventListener('mouseleave', function () {
-        stage.classList.remove('is-zoomed');
-        if (mainImage) mainImage.style.transformOrigin = '';
-      });
-      stage.addEventListener('mousemove', function (event) {
-        if (!mainImage) return;
-        if (overControl(event)) {
-          stage.classList.remove('is-zoomed');
-          mainImage.style.transformOrigin = '';
-          return;
-        }
-        stage.classList.add('is-zoomed');
-        var rect = stage.getBoundingClientRect();
-        var x = ((event.clientX - rect.left) / rect.width) * 100;
-        var y = ((event.clientY - rect.top) / rect.height) * 100;
-        mainImage.style.transformOrigin = x + '% ' + y + '%';
-      });
-    }
 
     /* Quantity */
 
