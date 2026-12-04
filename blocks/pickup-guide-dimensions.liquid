@@ -112,6 +112,11 @@
     padding-top: 0.35rem;
   }
 
+  /* First line of each size (Box 1, or a single-box item) is bold. */
+  .pickup-guide-dimensions__row:not(.pickup-guide-dimensions__row--head):not(.pickup-guide-dimensions__row--paired) {
+    font-weight: 700;
+  }
+
   /* Thin divider between sizes (after the last box of each item). Rows are
      wrapped in .shopify-block, so the wrapper decides which one is last. */
   .pickup-guide-dimensions__table .shopify-block:not(:last-child) > .pickup-guide-dimensions__row--group-end {
