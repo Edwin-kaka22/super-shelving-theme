@@ -76,7 +76,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "1.8M x 2M x 0.6M - Box 4 of 4",
-                "part": "Steel Shelf Panels",
+                "part": "Shelf Panels",
                 "dimensions": "93cm x 56cm x 16cm",
                 "weight": "13.75kg"
               }
@@ -112,7 +112,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 2M x 0.6M - Box 4 of 4",
-                "part": "Steel Shelf Panels",
+                "part": "Shelf Panels",
                 "dimensions": "93cm x 56cm x 16cm",
                 "weight": "13.75kg"
               }
@@ -148,7 +148,7 @@
               "type": "pickup-guide-dimension-row",
               "settings": {
                 "name": "2M x 1.5M x 0.6M - Box 4 of 4",
-                "part": "Steel Shelf Panels",
+                "part": "Shelf Panels",
                 "dimensions": "69cm x 57cm x 17cm",
                 "weight": "10.25kg"
               }
