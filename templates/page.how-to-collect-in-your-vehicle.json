@@ -166,37 +166,59 @@
             "steel-workbench-150-box1": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "150 x 90 x 60cm - Box 1 of 2",
-                "dimensions": "90cm x 60cm x 10cm",
-                "weight": "16kg"
+                "name": "150 x 90 x 60cm - Box 1 of 3",
+                "part": "Upright Posts",
+                "dimensions": "91cm x 17cm x 4cm",
+                "weight": "2.3kg"
               }
             },
             "steel-workbench-150-box2": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "150 x 90 x 60cm - Box 2 of 2",
-                "dimensions": "150cm x 60cm x 12cm",
-                "weight": "12kg"
+                "name": "150 x 90 x 60cm - Box 2 of 3",
+                "part": "Shelf Panels",
+                "dimensions": "69cm x 57cm x 17cm",
+                "weight": "10.25kg"
+              }
+            },
+            "steel-workbench-150-box3": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "150 x 90 x 60cm - Box 3 of 3",
+                "part": "Horizontal Beams",
+                "dimensions": "143cm x 19cm x 20cm",
+                "weight": "9.45kg"
               }
             },
             "steel-workbench-200-box1": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "200 x 90 x 60cm - Box 1 of 2",
-                "dimensions": "90cm x 60cm x 10cm",
-                "weight": "16kg"
+                "name": "200 x 90 x 60cm - Box 1 of 3",
+                "part": "Upright Posts",
+                "dimensions": "91cm x 17cm x 4cm",
+                "weight": "2.3kg"
               }
             },
             "steel-workbench-200-box2": {
               "type": "pickup-guide-dimension-row",
               "settings": {
-                "name": "200 x 90 x 60cm - Box 2 of 2",
-                "dimensions": "200cm x 60cm x 12cm",
-                "weight": "16kg"
+                "name": "200 x 90 x 60cm - Box 2 of 3",
+                "part": "Shelf Panels",
+                "dimensions": "93cm x 56cm x 16cm",
+                "weight": "13.75kg"
+              }
+            },
+            "steel-workbench-200-box3": {
+              "type": "pickup-guide-dimension-row",
+              "settings": {
+                "name": "200 x 90 x 60cm - Box 3 of 3",
+                "part": "Horizontal Beams",
+                "dimensions": "193cm x 19cm x 19cm",
+                "weight": "12.55kg"
               }
             }
           },
-          "block_order": ["steel-workbench-150-box1", "steel-workbench-150-box2", "steel-workbench-200-box1", "steel-workbench-200-box2"],
+          "block_order": ["steel-workbench-150-box1", "steel-workbench-150-box2", "steel-workbench-150-box3", "steel-workbench-200-box1", "steel-workbench-200-box2", "steel-workbench-200-box3"],
           "settings": {
             "heading": "Steel Workbenches",
             "description": "Approximate boxed dimensions and weight:"
