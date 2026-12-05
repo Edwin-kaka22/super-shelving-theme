@@ -211,7 +211,7 @@
                 "name": "150 x 70 x 30cm",
                 "part": "Entire Unit",
                 "dimensions": "150cm x 75cm x 8cm",
-                "weight": "18kg"
+                "weight": "12kg"
               }
             },
             "mdf-shelving-180x90x40": {
@@ -220,7 +220,7 @@
                 "name": "180 x 90 x 40cm",
                 "part": "Entire Unit",
                 "dimensions": "180cm x 95cm x 8cm",
-                "weight": "20kg"
+                "weight": "17kg"
               }
             },
             "mdf-shelving-180x120x45": {
@@ -229,7 +229,7 @@
                 "name": "180 x 120 x 45cm",
                 "part": "Entire Unit",
                 "dimensions": "180cm x 95cm x 9cm",
-                "weight": "24kg"
+                "weight": "22kg"
               }
             },
             "mdf-shelving-180x150x45": {
@@ -238,7 +238,7 @@
                 "name": "180 x 150 x 45cm",
                 "part": "Entire Unit",
                 "dimensions": "180cm x 95cm x 10cm",
-                "weight": "27kg"
+                "weight": "26kg"
               }
             }
           },
