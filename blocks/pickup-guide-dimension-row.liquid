@@ -27,6 +27,7 @@
 -%}
 <div class="pickup-guide-dimensions__row{% if paired %} pickup-guide-dimensions__row--paired{% endif %}{% if group_end %} pickup-guide-dimensions__row--group-end{% endif %}" {{ block.shopify_attributes }}>
   <span>{{ block.settings.name }}</span>
+  <span class="pickup-guide-dimensions__part">{{ block.settings.part }}</span>
   <span>{{ block.settings.dimensions }}</span>
   <span>{{ block.settings.weight }}</span>
 </div>
@@ -40,6 +41,12 @@
       "id": "name",
       "label": "t:labels.name",
       "default": "Item"
+    },
+    {
+      "type": "text",
+      "id": "part",
+      "label": "t:labels.part",
+      "info": "t:labels.part_info"
     },
     {
       "type": "text",

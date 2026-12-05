@@ -231,6 +231,8 @@
     "secondary_button_link": "Second button link",
     "hero_feature_text_info": "Press Enter to start a new line.",
     "hero_font": "Font",
+    "part": "Part",
+    "part_info": "Optional. The Part column only appears in a table when at least one row has a part.",
     "accordion_title_filter": "Only show on products whose title contains",
     "accordion_title_filter_info": "Leave blank to show on every product. Separate several words with commas, e.g. MDF, Rivet."
   },

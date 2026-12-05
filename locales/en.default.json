@@ -31,6 +31,7 @@
   "pickup_guide": {
     "dimensions_table": {
       "item": "Item Size",
+      "part": "Part",
       "dimensions_html": "Boxed dimensions <span class=\"pickup-guide-dimensions__spec\">(H <span class=\"pickup-guide-dimensions__x\">x</span> W <span class=\"pickup-guide-dimensions__x\">x</span> D)</span>",
       "weight": "Weight"
     }

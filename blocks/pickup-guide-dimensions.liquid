@@ -39,6 +39,7 @@
       <div class="pickup-guide-dimensions__table">
         <div class="pickup-guide-dimensions__row pickup-guide-dimensions__row--head">
           <span>{{ 'pickup_guide.dimensions_table.item' | t }}</span>
+          <span class="pickup-guide-dimensions__part">{{ 'pickup_guide.dimensions_table.part' | t }}</span>
           <span>{{ 'pickup_guide.dimensions_table.dimensions_html' | t }}</span>
           <span>{{ 'pickup_guide.dimensions_table.weight' | t }}</span>
         </div>
@@ -102,6 +103,15 @@
     padding: 0.85rem 1.1rem;
     font-size: 0.9rem;
     color: #1f2120;
+  }
+
+  /* The Part column only shows in tables where at least one row has a part. */
+  .pickup-guide-dimensions__table:has(.shopify-block .pickup-guide-dimensions__part:not(:empty)) .pickup-guide-dimensions__row {
+    grid-template-columns: 1.7fr 1.3fr 1.4fr 0.8fr;
+  }
+
+  .pickup-guide-dimensions__table:not(:has(.shopify-block .pickup-guide-dimensions__part:not(:empty))) .pickup-guide-dimensions__part {
+    display: none;
   }
 
   .pickup-guide-dimensions__row:not(:last-child) {
