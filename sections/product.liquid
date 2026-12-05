@@ -1341,22 +1341,34 @@
         var mention = (sourceText || '').match(/\b(\d+)\s*(?:layers|levels|tiers)\b/i);
         if (mention) levelsCount = mention[1];
       }
+      // Otherwise work it out from the loads, e.g. 400kg total / 200kg per level = 2.
+      if (!levelsCount && total && perLevel) {
+        var totalKg = parseFloat((total[1].match(/(\d+(?:\.\d+)?)\s*kg/i) || [])[1]);
+        var perKg = parseFloat((perLevel[1].match(/(\d+(?:\.\d+)?)\s*kg/i) || [])[1]);
+        var ratio = totalKg / perKg;
+        if (ratio >= 2 && Math.abs(ratio - Math.round(ratio)) < 0.01) levelsCount = String(Math.round(ratio));
+      }
       if (levelsCount) {
         var adjustable = /adjustable/i.test(levels ? levels[1] : sourceText || '');
         tiles.push({ label: levels ? levels[0] : 'Levels', value: fill(adjustable ? 'glanceAdjustableLevels' : 'glanceLevels', levelsCount) });
       }
 
       var weight = find(/^weight$/i);
-      if (weight) tiles.push({ label: weight[0], value: weight[1] });
+      var weightTile = weight ? { label: weight[0], value: weight[1] } : null;
+      if (weightTile) tiles.push(weightTile);
 
-      // Powder-coated products show the material; others show their colour.
+      // Powder-coated products (colour row or anywhere in the description)
+      // show the material; others show their colour.
       var colour = find(/^colou?r$/i);
-      if (colour && /powder[\s-]*coat/i.test(colour[1])) {
+      var powderCoated = /powder[\s-]*coat/i.test(colour ? colour[1] : '') || /powder[\s-]*coat/i.test(sourceText || '');
+      if (colour && powderCoated) {
         tiles.push({ label: i18n.glanceMaterial, value: i18n.glancePowderCoated });
       } else if (colour) {
         tiles.push({ label: colour[0], value: colour[1] });
       }
 
+      // Four boxes max: on powder-coated products, weight gives way to Material.
+      if (tiles.length > 4 && weightTile && powderCoated) tiles.splice(tiles.indexOf(weightTile), 1);
       tiles = tiles.slice(0, 4);
       if (!tiles.length) return;
 
