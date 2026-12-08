@@ -169,6 +169,7 @@
       "breadcrumbs": "Breadcrumb",
       "view_image": "View image {{ number }}",
       "options": "Options",
+      "colour": "Colour",
       "quantity": "Quantity",
       "decrease_quantity": "Decrease quantity",
       "increase_quantity": "Increase quantity",

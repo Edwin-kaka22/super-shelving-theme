@@ -184,6 +184,44 @@
 
         <div class="pdp__glance" data-glance hidden></div>
 
+        {%- comment -%}
+          Colour swatches (steel shelving racks only). Each colour is its own product,
+          titled "Steel Shelving Rack <size> - <Colour>", so the swatches link to the
+          sibling products with the same size.
+        {%- endcomment -%}
+        {% liquid
+          assign show_swatches = false
+          if product.title contains 'Steel Shelving Rack' and product.title contains ' - '
+            assign title_parts = product.title | split: ' - '
+            assign size_key = title_parts | first
+            assign current_colour = title_parts | last
+            assign colour_order = 'Black,Grey,Multi' | split: ','
+            assign show_swatches = true
+          endif
+        %}
+        {% if show_swatches %}
+          <div class="pdp__colours">
+            <span class="pdp__colours-label">{{ 'products.product.colour' | t }}: <strong>{{ current_colour }}</strong></span>
+            <div class="pdp__colours-list">
+              {% for colour in colour_order %}
+                {% for other in collections['steel-shelving-racks'].products %}
+                  {% assign other_parts = other.title | split: ' - ' %}
+                  {% if other_parts.first == size_key and other_parts.last == colour %}
+                    <a
+                      href="{{ routes.root_url }}products/{{ other.handle }}"
+                      class="pdp__swatch pdp__swatch--{{ colour | handleize }}{% if other.id == product.id %} is-active{% endif %}"
+                      title="{{ colour }}"
+                      aria-label="{{ colour }}"
+                      {% if other.id == product.id %}aria-current="page"{% endif %}
+                    ></a>
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
         {% form 'product', product, class: 'pdp__form', data-product-form: '' %}
           {% if product.variants.size > 1 %}
             <label class="pdp__field">
@@ -681,6 +719,61 @@
   .pdp__glance-x {
     font-size: 0.82em;
     text-transform: lowercase;
+  }
+
+  .pdp__colours {
+    margin-top: 1.25rem;
+  }
+
+  .pdp__colours-label {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #9a9a9d;
+  }
+
+  .pdp__colours-label strong {
+    color: #1f2120;
+  }
+
+  .pdp__colours-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.55rem;
+  }
+
+  .pdp__swatch {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1px solid rgba(31, 33, 32, 0.25);
+    background-color: #e5e5e7;
+    box-shadow: 0 0 0 2px #ffffff;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .pdp__swatch:hover {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #9a9a9d;
+  }
+
+  .pdp__swatch.is-active {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #1f2120;
+  }
+
+  .pdp__swatch--black {
+    background-color: #1f2120;
+  }
+
+  .pdp__swatch--grey {
+    background-color: #a7abb0;
+  }
+
+  .pdp__swatch--multi {
+    background: linear-gradient(135deg, #1f55b0 50%, #e8501f 50%);
   }
 
   .pdp__form {
