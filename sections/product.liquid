@@ -200,7 +200,6 @@
           endif
         %}
         {% if show_swatches %}
-          <div class="pdp__colour-buy">
           <div class="pdp__colours">
             <span class="pdp__colours-label">{{ 'products.product.colour' | t }}: <strong>{{ current_colour }}</strong></span>
             <div class="pdp__colours-list">
@@ -281,7 +280,6 @@
             </button>
           </div>
         {% endform %}
-        {% if show_swatches %}</div>{% endif %}
 
         <div class="pdp__accordions">
           <div data-generated-accordions>
@@ -723,22 +721,8 @@
     text-transform: lowercase;
   }
 
-  /* Racks: colour swatches sit beside the quantity and add to cart row. */
-  .pdp__colour-buy {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1.25rem 1.5rem;
-    margin-top: 1.4rem;
-  }
-
-  .pdp__colour-buy .pdp__form {
-    flex: 1 1 18rem;
-    margin-top: 0;
-  }
-
   .pdp__colours {
-    flex: none;
+    margin-top: 1.25rem;
   }
 
   .pdp__colours-label {
