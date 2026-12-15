@@ -744,6 +744,50 @@
     font-weight: 700;
   }
 
+  /* Same width and side margins as the rest of the page, with room above and below. */
+  .jdgm-review-widget {
+    max-width: 103rem !important;
+    padding: 4rem var(--page-margin, 1.5rem) 2rem;
+  }
+
+  /* Reviews as cards in a grid, like the original reviews section. */
+  .jm-review-widget .jdgm-review-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+    gap: 1.25rem;
+    align-items: stretch;
+    padding-block-start: 1.5rem;
+  }
+
+  .jm-review-widget .jdgm-review-list .jm-review-item {
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    border: 1px solid #e5e5e7 !important;
+    border-radius: 1rem;
+    background-color: #ffffff;
+  }
+
+  /* Smaller photos: the strip above the reviews and the ones inside each card. */
+  .jm-review-widget .jm-media-grid__item {
+    flex: 0 0 5.5rem;
+    width: 5.5rem;
+  }
+
+  .jm-review-widget .jm-media-thumbnail-list__thumbnail {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  @media screen and (max-width: 589px) {
+    .jdgm-review-widget {
+      padding-block: 3rem 1.5rem;
+    }
+
+    .jm-review-widget .jdgm-review-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
   .jm-review-widget-minimal-header__title {
     font-size: 1.6rem !important;
     font-weight: 800 !important;
