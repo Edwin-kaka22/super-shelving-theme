@@ -725,6 +725,32 @@
     margin-top: 1.25rem;
   }
 
+  /* Judge.me review widget: match the site's colours, buttons and type. The app sets
+     its colours inline, so they are overridden here with !important. */
+  .jm-review-widget {
+    --jm-review-widget-star-and-histogram-color: #f5c02e !important;
+    --jm-review-widget-button-color: #1f2120 !important;
+    --jm-review-widget-button-text-color: #ffffff !important;
+    --jm-review-widget-text-color: #1f2120 !important;
+    --jm-review-widget-lighter-text-color: #6b6b6e !important;
+    --jm-widget-primary-color: #1f2120 !important;
+    --jm-review-widget-form-button-color: #1f2120 !important;
+    --jm-review-widget-form-button-text-color: #ffffff !important;
+    font-family: inherit;
+  }
+
+  .jm-review-widget .jm-button {
+    border-radius: 999px !important;
+    font-weight: 700;
+  }
+
+  .jm-review-widget-minimal-header__title {
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+
   .pdp__colours-label {
     display: block;
     font-size: 0.62rem;
