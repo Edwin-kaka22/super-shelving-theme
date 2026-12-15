@@ -16,10 +16,13 @@
 {% enddoc %}
 
 {%- liquid
-  assign sample_photos = product.images | slice: 0, 7
   assign photo_total = 16
   assign extra_photos = photo_total | minus: 7
+  assign sample_photos = '1,2,3,4,5,6,7' | split: ','
 -%}
+{%- capture camera_icon -%}
+  <svg class="rc__camera" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.1-1.6A1 1 0 0 1 9.6 5h4.8a1 1 0 0 1 .8.4L16.3 7h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="1.5"/></svg>
+{%- endcapture -%}
 
 <div class="rc full-width" id="reviews">
   <div class="rc__inner">
@@ -50,9 +53,9 @@
       </div>
 
       <div class="rc__photos" aria-label="Customer photos">
-        {%- for image in sample_photos -%}
-          <button type="button" class="rc__photo">
-            {{ image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+        {%- for photo in sample_photos -%}
+          <button type="button" class="rc__photo rc__photo--{{ forloop.index }}">
+            {{ camera_icon }}
             {%- if forloop.last and extra_photos > 0 -%}
               <span class="rc__photo-more">+{{ extra_photos }}</span>
             {%- endif -%}
@@ -85,13 +88,10 @@
         <div class="rc__body">
           <h3 class="rc__title">Rock solid for the garage</h3>
           <p class="rc__text">Put this together on my own in about 25 minutes with just a screwdriver. It's carrying my tool boxes, paint tins and a couple of tyres and there's no sag at all. Beams click in at the height you want, which is brilliant.</p>
-          {%- if sample_photos.size >= 2 -%}
-            <div class="rc__thumbs">
-              {%- for image in sample_photos limit: 2 -%}
-                <span class="rc__thumb">{{ image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}</span>
-              {%- endfor -%}
-            </div>
-          {%- endif -%}
+          <div class="rc__thumbs">
+            <span class="rc__thumb rc__photo--2">{{ camera_icon }}</span>
+            <span class="rc__thumb rc__photo--5">{{ camera_icon }}</span>
+          </div>
           <div class="rc__reply">
             <p class="rc__reply-from">Reply from Super Shelving</p>
             <p class="rc__reply-text">Thanks Mark, great to hear it's holding up. Enjoy the extra space!</p>
@@ -276,12 +276,22 @@
     cursor: pointer;
   }
 
-  .rc__photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .rc__photo,
+  .rc__thumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(31, 33, 32, 0.35);
   }
+
+  /* Placeholder tones standing in for customer photos */
+  .rc__photo--1 { background: #d9dcd6; }
+  .rc__photo--2 { background: #cfd4d9; }
+  .rc__photo--3 { background: #ddd7cc; }
+  .rc__photo--4 { background: #d3d9d1; }
+  .rc__photo--5 { background: #d8d3da; }
+  .rc__photo--6 { background: #dbd5d0; }
+  .rc__photo--7 { background: #cdd1d6; }
 
   .rc__photo-more {
     position: absolute;
@@ -425,13 +435,6 @@
     overflow: hidden;
     border-radius: 0.6rem;
     background: var(--rc-line);
-  }
-
-  .rc__thumb img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 
   .rc__reply {
