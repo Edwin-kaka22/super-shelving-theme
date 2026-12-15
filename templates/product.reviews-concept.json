@@ -1,0 +1,29 @@
+{
+  "sections": {
+    "announcement-bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "20% off storewide!",
+        "background_color": "#f8ba26",
+        "text_color": "#1f2120"
+      }
+    },
+    "main": {
+      "type": "product",
+      "settings": {
+        "store_rating": "4.9",
+        "store_review_count": "22",
+        "payment_methods": "visa,master,american_express,paypal,apple_pay,google_pay,shopify_pay"
+      }
+    },
+    "reviews-concept": {
+      "type": "product-reviews-concept",
+      "settings": {}
+    }
+  },
+  "order": [
+    "announcement-bar",
+    "main",
+    "reviews-concept"
+  ]
+}

@@ -1,0 +1,513 @@
+{% doc %}
+  DESIGN CONCEPT ONLY - not used on any live product page.
+
+  A from-scratch mock-up of the product reviews area, filled with sample
+  content, so the look can be approved before the Judge.me widget is styled
+  to match it. It does not collect or store reviews.
+
+  Combines: the summary card, tags and "Write a review" button from the
+  original reviews section, a bar chart and photo grid in one summary card,
+  and full-width review rows with a left-hand reviewer column and shop reply.
+
+  Preview it at /products/<handle>?view=reviews-concept
+
+  @example
+  {% section 'product-reviews-concept' %}
+{% enddoc %}
+
+{%- liquid
+  assign sample_photos = product.images | slice: 0, 7
+  assign photo_total = 16
+  assign extra_photos = photo_total | minus: 7
+-%}
+
+<div class="rc full-width" id="reviews">
+  <div class="rc__inner">
+    <p class="rc__note">Design preview &ndash; sample reviews only</p>
+
+    <h2 class="rc__heading">Customer reviews</h2>
+
+    <div class="rc__summary">
+      <div class="rc__score-block">
+        <p class="rc__score">4.8</p>
+        <div class="rc__score-detail">
+          {% render 'star-rating', rating: 4.8, size: '1.4rem' %}
+          <p class="rc__count">Based on 126 reviews</p>
+        </div>
+      </div>
+
+      <div class="rc__bars">
+        {%- assign bar_ratings = '5,4,3,2,1' | split: ',' -%}
+        {%- assign bar_percents = '84,12,3,1,0' | split: ',' -%}
+        {%- for rating in bar_ratings -%}
+          {%- assign pct = bar_percents[forloop.index0] -%}
+          <div class="rc__bar-row">
+            <span class="rc__bar-label">{{ rating }}<span aria-hidden="true">&#9733;</span></span>
+            <span class="rc__bar-track"><span class="rc__bar-fill" style="width: {{ pct }}%"></span></span>
+            <span class="rc__bar-pct">{{ pct }}%</span>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="rc__photos" aria-label="Customer photos">
+        {%- for image in sample_photos -%}
+          <button type="button" class="rc__photo">
+            {{ image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+            {%- if forloop.last and extra_photos > 0 -%}
+              <span class="rc__photo-more">+{{ extra_photos }}</span>
+            {%- endif -%}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="rc__toolbar">
+      <div class="rc__toolbar-left">
+        <button type="button" class="rc__pill rc__pill--select">
+          Most helpful
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="rc__pill rc__pill--icon" aria-label="Filter reviews">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M4 8h8M6.5 12h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <button type="button" class="rc__write">Write a review</button>
+    </div>
+
+    <div class="rc__list">
+      <article class="rc__review">
+        <div class="rc__who">
+          <p class="rc__name">Mark T.</p>
+          <p class="rc__verified">{% render 'rc-tick' %}Verified buyer</p>
+          {% render 'star-rating', rating: 5, size: '1.05rem' %}
+          <p class="rc__date">12/11/2025</p>
+        </div>
+        <div class="rc__body">
+          <h3 class="rc__title">Rock solid for the garage</h3>
+          <p class="rc__text">Put this together on my own in about 25 minutes with just a screwdriver. It's carrying my tool boxes, paint tins and a couple of tyres and there's no sag at all. Beams click in at the height you want, which is brilliant.</p>
+          {%- if sample_photos.size >= 2 -%}
+            <div class="rc__thumbs">
+              {%- for image in sample_photos limit: 2 -%}
+                <span class="rc__thumb">{{ image | image_url: width: 160, height: 160, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+          <div class="rc__reply">
+            <p class="rc__reply-from">Reply from Super Shelving</p>
+            <p class="rc__reply-text">Thanks Mark, great to hear it's holding up. Enjoy the extra space!</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="rc__review">
+        <div class="rc__who">
+          <p class="rc__name">Sarah K.</p>
+          <p class="rc__verified">{% render 'rc-tick' %}Verified buyer</p>
+          {% render 'star-rating', rating: 5, size: '1.05rem' %}
+          <p class="rc__date">03/11/2025</p>
+        </div>
+        <div class="rc__body">
+          <h3 class="rc__title">Great value and fast delivery</h3>
+          <p class="rc__text">Arrived within a few days to Melbourne. The powder coating looks great and everything was packed well. Much cheaper than the big hardware stores for the same capacity.</p>
+        </div>
+      </article>
+
+      <article class="rc__review">
+        <div class="rc__who">
+          <p class="rc__name">Daniel R.</p>
+          <p class="rc__verified">{% render 'rc-tick' %}Verified buyer</p>
+          {% render 'star-rating', rating: 4, size: '1.05rem' %}
+          <p class="rc__date">28/10/2025</p>
+        </div>
+        <div class="rc__body">
+          <h3 class="rc__title">Sturdy, just read the instructions first</h3>
+          <p class="rc__text">Really solid once it's together. Take a minute to read the assembly guide before you start, as the uprights go together in a specific order. Four stars only because I had to redo one side.</p>
+        </div>
+      </article>
+
+      <article class="rc__review">
+        <div class="rc__who">
+          <p class="rc__name">Priya N.</p>
+          <p class="rc__verified">{% render 'rc-tick' %}Verified buyer</p>
+          {% render 'star-rating', rating: 5, size: '1.05rem' %}
+          <p class="rc__date">19/10/2025</p>
+        </div>
+        <div class="rc__body">
+          <h3 class="rc__title">Ordered a second one</h3>
+          <p class="rc__text">Was so happy with the first rack for the shed that I ordered another for the workshop. Same great quality.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="rc__more">
+      <button type="button" class="rc__pill rc__pill--wide">Show more reviews</button>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .rc {
+    padding: 4rem 0;
+    background-color: #ffffff;
+    --rc-ink: #1f2120;
+    --rc-muted: #6b6b6e;
+    --rc-line: #e5e5e7;
+    --rc-soft: #f4f4f5;
+  }
+
+  .rc__inner {
+    max-width: 103rem;
+    margin: 0 auto;
+    padding: 0 var(--page-margin, 1.5rem);
+    color: var(--rc-ink);
+  }
+
+  .rc__note {
+    display: inline-block;
+    margin: 0 0 1.25rem;
+    padding: 0.2rem 0.7rem;
+    border: 1px dashed #c9c9cd;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--rc-muted);
+  }
+
+  .rc__heading {
+    margin: 0 0 1.75rem;
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  /* Summary card */
+  .rc__summary {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr) 22rem;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+    border: 1px solid var(--rc-line);
+    border-radius: 1rem;
+    background-color: var(--rc-soft);
+  }
+
+  .rc__score-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .rc__score {
+    margin: 0;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .rc__count {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--rc-muted);
+  }
+
+  .rc__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0 2rem;
+    border-inline: 1px solid var(--rc-line);
+  }
+
+  .rc__bar-row {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr) 2.6rem;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .rc__bar-label {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .rc__bar-label span {
+    margin-left: 0.15rem;
+    color: #f5c02e;
+  }
+
+  .rc__bar-track {
+    height: 0.55rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--rc-line);
+  }
+
+  .rc__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--rc-ink);
+  }
+
+  .rc__bar-pct {
+    text-align: right;
+    color: var(--rc-muted);
+  }
+
+  .rc__photos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .rc__photo {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 0.6rem;
+    background: var(--rc-line);
+    cursor: pointer;
+  }
+
+  .rc__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rc__photo-more {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(31, 33, 32, 0.6);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  /* Toolbar */
+  .rc__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+
+  .rc__toolbar-left {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .rc__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--rc-ink);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--rc-ink);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .rc__pill:hover {
+    background-color: var(--rc-ink);
+    color: #fff;
+  }
+
+  .rc__pill--icon {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .rc__pill--wide {
+    padding: 0.8rem 2.25rem;
+  }
+
+  .rc__write {
+    padding: 0.8rem 1.9rem;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--rc-ink);
+    color: #fff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .rc__write:hover {
+    background-color: #52564f;
+  }
+
+  /* Review rows */
+  .rc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .rc__review {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--rc-line);
+    border-radius: 1rem;
+    background-color: #fff;
+  }
+
+  .rc__who {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .rc__name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .rc__verified {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.25rem;
+    font-size: 0.85rem;
+    color: var(--rc-muted);
+  }
+
+  .rc__date {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    color: var(--rc-muted);
+  }
+
+  .rc__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .rc__text {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #4a4a4d;
+  }
+
+  .rc__thumbs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .rc__thumb {
+    width: 5rem;
+    height: 5rem;
+    overflow: hidden;
+    border-radius: 0.6rem;
+    background: var(--rc-line);
+  }
+
+  .rc__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rc__reply {
+    margin-top: 1.1rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--rc-line);
+  }
+
+  .rc__reply-from {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--rc-muted);
+  }
+
+  .rc__reply-text {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .rc__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.75rem;
+  }
+
+  @media screen and (max-width: 989px) {
+    .rc__summary {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .rc__bars {
+      padding: 1.25rem 0;
+      border-inline: 0;
+      border-block: 1px solid var(--rc-line);
+    }
+
+    .rc__photos {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    .rc {
+      padding: 3rem 0;
+    }
+
+    .rc__heading {
+      font-size: 1.6rem;
+    }
+
+    .rc__summary {
+      padding: 1.25rem;
+    }
+
+    .rc__review {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      padding: 1.25rem;
+    }
+
+    .rc__toolbar {
+      flex-wrap: wrap;
+    }
+
+    .rc__write {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Reviews concept (preview)",
+  "settings": []
+}
+{% endschema %}
